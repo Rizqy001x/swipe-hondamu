@@ -213,6 +213,135 @@
       background: rgba(16, 185, 129, 0.92);
     }
 
+    /* Honda Care 2s Rescue Banner */
+    .rescue-banner {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, -50%);
+      z-index: 12;
+      background: rgba(15, 23, 42, 0.92);
+      border: 2px solid #ef4444;
+      border-radius: 14px;
+      padding: 10px 16px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      pointer-events: none;
+      min-width: 240px;
+    }
+
+    .rescue-banner.active {
+      display: flex;
+    }
+
+    .rescue-banner-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .rescue-banner-title span {
+      color: #f87171;
+    }
+
+    .rescue-banner-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    /* Big Simple Ready / Tap-to-Start Banner over Live Road */
+    .ready-tutorial-banner {
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      z-index: 9;
+      width: calc(100% - 28px);
+      max-width: 380px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #facc15;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .ready-tutorial-banner.active {
+      display: flex;
+    }
+
+    .ready-tutorial-title {
+      font-size: 20px;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+      color: #facc15;
+      letter-spacing: 0.02em;
+    }
+
+    .ready-tutorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ready-tut-box {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .ready-tut-icon {
+      font-size: 22px;
+      line-height: 1.1;
+    }
+
+    .ready-tut-label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .ready-tut-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .ready-tap-cta {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border: 1px solid #fca5a5;
+      border-radius: 11px;
+      padding: 9px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      animation: pulseTap 1.25s infinite ease-in-out;
+    }
+
+    @keyframes pulseTap {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
     /* Overlay Screens */
     .overlay {
       position: absolute;
@@ -651,23 +780,6 @@
       font-size: 13px;
       font-weight: 800;
     }
-
-    .swipe-hint {
-      position: absolute;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 8;
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(250, 204, 21, 0.5);
-      color: #facc15;
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 6px 14px;
-      border-radius: 999px;
-      pointer-events: none;
-      white-space: nowrap;
-    }
   </style>
 </head>
 <body>
@@ -716,14 +828,36 @@
       </div>
     </header>
 
-    <div id="swipeHint" class="swipe-hint">↔ GESER KIRI/KANAN • ⬆️ SWIPE ATAS UNTUK TERBANG</div>
+    <!-- Honda Care 2s Rescue Banner -->
+    <div id="rescueBanner" class="rescue-banner">
+      <div class="rescue-banner-title">🛠️ HONDA <span>CARE</span> RESCUE</div>
+      <div id="rescueBannerSub" class="rescue-banner-sub">Mekanik meluncur... 2.0s</div>
+    </div>
+
+    <!-- Big Simple Tutorial Banner (Shown while road animates before first touch) -->
+    <div id="readyTutorialBanner" class="ready-tutorial-banner">
+      <div class="ready-tutorial-title">🎮 Cara Main Cepat</div>
+      <div class="ready-tutorial-grid">
+        <div class="ready-tut-box">
+          <div class="ready-tut-icon">↔️</div>
+          <div class="ready-tut-label">SWIPE KIRI / KANAN</div>
+          <div class="ready-tut-sub">Pindah lajur hindari bahaya</div>
+        </div>
+        <div class="ready-tut-box">
+          <div class="ready-tut-icon">⬆️</div>
+          <div class="ready-tut-label">SWIPE ATAS (2 dtk)</div>
+          <div class="ready-tut-sub">Terbang lewati 1 obstacle</div>
+        </div>
+      </div>
+      <div class="ready-tap-cta">👆 SENTUH LAYAR UNTUK MULAI GAS!</div>
+    </div>
 
     <!-- Start / Lobby Overlay -->
     <section id="startOverlay" class="overlay active">
       <div class="game-hero-header">
         <div class="hero-top-pill">🏁 HONDA TRIO MOTOR TAMIANG LAYANG</div>
         <h1 class="hero-game-title">SWIPE <span>HONDA-MU</span></h1>
-        <div class="hero-tagline">Gaspol di Jalur Tamiang Layang • Swipe Atas Buat Terbang Lewati Bahaya!</div>
+        <div class="hero-tagline">Gaspol di Jalur Tamiang Layang • Bantuan Honda Care Maks. 3x!</div>
       </div>
 
       <div class="section-card">
@@ -742,11 +876,11 @@
         </div>
         <div class="guide-list">
           <div class="guide-group">
-            <div class="guide-group-title good">✅ Kontrol &amp; Item Survival</div>
+            <div class="guide-group-title good">✅ Kontrol, Rescue &amp; Item Survival</div>
             <ul class="guide-items">
-              <li><strong>⬆️ Swipe Atas (Terbang 2,5 dtk):</strong> Terbang melangkahi lubang, mobil, &amp; truk tanpa kena tabrak (cooldown 5 dtk).</li>
-              <li><strong>⛽ Jeriken Bensin:</strong> Menambah <strong>+30% Bensin</strong> &amp; <strong>+35 Skor</strong>.</li>
-              <li><strong>🔧 Kunci Bengkel:</strong> Memulihkan <strong>+30% Health Motor</strong> &amp; <strong>+45 Skor</strong>.</li>
+              <li><strong>⬆️ Swipe Atas (2 detik):</strong> Terbang singkat melangkahi 1 obstacle di depan.</li>
+              <li><strong>🛠️ Honda Care (Maks. 3x):</strong> Saat bensin/health habis, panggil mekanik Honda Care (animasi 2 detik) untuk pulihkan 75% bensin &amp; health.</li>
+              <li><strong>⛽ Jeriken Bensin &amp; 🔧 Kunci Bengkel:</strong> Tambah <strong>+30% Bensin</strong> atau pulihkan <strong>+30% Health</strong>.</li>
             </ul>
           </div>
 
@@ -817,6 +951,20 @@
         </table>
       </div>
     </section>
+
+    <!-- Honda Care Prompt Modal -->
+    <div id="rescuePromptModal" class="modal-backdrop">
+      <div class="modal-card">
+        <div id="rescuePromptTitle" class="modal-title">🛠️ Panggil Honda Care untuk melanjutkan?</div>
+        <div id="rescuePromptDesc" class="modal-desc">
+          Mekanik Honda Care (motor putih, setelan putih, helm merah) akan datang selama <strong>2 detik</strong> dan memulihkan <strong>75% Bensin &amp; Health Motor</strong>. Sisa bantuan: <strong id="rescueRemainingText">3/3</strong>.
+        </div>
+        <div class="modal-actions">
+          <button id="btnCallHondaCare" class="btn-primary-lg" type="button">🚨 PANGGIL HONDA CARE</button>
+          <button id="btnDeclineHondaCare" class="btn-secondary-lg" type="button">Akhiri &amp; Simpan Skor</button>
+        </div>
+      </div>
+    </div>
 
     <!-- Pause Modal -->
     <div id="pauseModal" class="modal-backdrop">
@@ -897,6 +1045,7 @@
     const LOCAL_NAME_KEY = "swipe_hondamu_last_name";
     const LOCAL_LB_KEY = "swipe_hondamu_local_lb";
     const LOCAL_MUTE_KEY = "swipe_hondamu_muted";
+    const MAX_HONDA_CARE_USES = 3;
 
     const BIKES = [
       {
@@ -924,7 +1073,7 @@
       {
         id: "vario-160",
         name: "Vario 160",
-        spec: "Sporty Seimbang",
+        spec: "Matic tercepat dikelasnya",
         bodyColor: "#b91c1c",
         accentColor: "#f8fafc",
         jacketColor: "#111827",
@@ -979,7 +1128,7 @@
       {
         id: "cbr-150r",
         name: "CBR 150R",
-        spec: "Top Speed",
+        spec: "Top speed hunter",
         bodyColor: "#dc2626",
         accentColor: "#ffffff",
         jacketColor: "#991b1b",
@@ -1015,7 +1164,9 @@
     const hudHealthBar = document.getElementById("hudHealthBar");
     const hudEnvBadge = document.getElementById("hudEnvBadge");
     const hudPowerups = document.getElementById("hudPowerups");
-    const swipeHint = document.getElementById("swipeHint");
+    const rescueBanner = document.getElementById("rescueBanner");
+    const rescueBannerSub = document.getElementById("rescueBannerSub");
+    const readyTutorialBanner = document.getElementById("readyTutorialBanner");
 
     const startOverlay = document.getElementById("startOverlay");
     const bikeGrid = document.getElementById("bikeGrid");
@@ -1030,6 +1181,12 @@
     const btnBack = document.getElementById("btnBack");
     const btnSound = document.getElementById("btnSound");
     const btnPause = document.getElementById("btnPause");
+
+    const rescuePromptModal = document.getElementById("rescuePromptModal");
+    const rescuePromptTitle = document.getElementById("rescuePromptTitle");
+    const rescueRemainingText = document.getElementById("rescueRemainingText");
+    const btnCallHondaCare = document.getElementById("btnCallHondaCare");
+    const btnDeclineHondaCare = document.getElementById("btnDeclineHondaCare");
 
     const pauseModal = document.getElementById("pauseModal");
     const btnResumeGame = document.getElementById("btnResumeGame");
@@ -1073,7 +1230,6 @@
         if (!AudioCtx) return;
         this.ctx = new AudioCtx();
 
-        // 1. Motor sendiri (sawtooth + sub oscillator)
         this.engineOsc = this.ctx.createOscillator();
         this.engineSubOsc = this.ctx.createOscillator();
         const engineFilter = this.ctx.createBiquadFilter();
@@ -1097,7 +1253,6 @@
         this.engineOsc.start();
         this.engineSubOsc.start();
 
-        // 2. Bunyi jalan (filtered white/pink-like noise buffer)
         const bufLen = this.ctx.sampleRate * 2;
         const noiseBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
         const data = noiseBuf.getChannelData(0);
@@ -1150,14 +1305,12 @@
         this.engineSubOsc.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.05);
         this.engineGain.gain.setTargetAtTime(isNitro ? 0.055 : 0.036, now, 0.08);
 
-        // Saat terbang, bunyi gesekan ban di aspal mengecil; saat hujan, frekuensi naik sedikit
         const roadVol = isFlying ? 0.008 : (isRain ? 0.065 : 0.042);
         const roadFreq = isRain ? 920 : (280 + rpmRatio * 140);
         this.roadFilter.frequency.setTargetAtTime(roadFreq, now, 0.08);
         this.roadGain.gain.setTargetAtTime(roadVol, now, 0.08);
       },
 
-      // 3. Power-ups & item keambil
       playPickup(kind) {
         if (this.muted) return;
         this.unlock();
@@ -1186,7 +1339,6 @@
         osc.stop(now + notes.length * 0.055 + 0.14);
       },
 
-      // Suara swipe / terbang ke atas
       playFly() {
         if (this.muted) return;
         this.unlock();
@@ -1196,19 +1348,39 @@
         const osc = this.ctx.createOscillator();
         const gain = this.ctx.createGain();
         osc.type = "sine";
-        osc.frequency.setValueAtTime(210, now);
-        osc.frequency.exponentialRampToValueAtTime(640, now + 0.22);
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.18);
 
         gain.gain.setValueAtTime(0.11, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
 
         osc.connect(gain);
         gain.connect(this.ctx.destination);
         osc.start(now);
-        osc.stop(now + 0.25);
+        osc.stop(now + 0.21);
       },
 
-      // 4. Tabrakan / impact
+      playRescue() {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, i) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, now + i * 0.075);
+          gain.gain.setValueAtTime(0.12, now + i * 0.075);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.18);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now + i * 0.075);
+          osc.stop(now + i * 0.075 + 0.2);
+        });
+      },
+
       playCrash(heavy = false) {
         if (this.muted) return;
         this.unlock();
@@ -1236,7 +1408,7 @@
       btnSound.classList.toggle("muted", SFX.muted);
     }
 
-    // Game State
+    // modes: "menu" | "ready" | "playing" | "rescue_prompt" | "rescuing" | "paused" | "modal_back" | "ended"
     const state = {
       mode: "menu",
       selectedBikeId: "vario-160",
@@ -1251,6 +1423,10 @@
       shakeTimer: 0,
       shakeIntensity: 0,
       wobblePhase: 0,
+      rescueUsedCount: 0,
+      rescueAnimTimer: 0,
+      rescueAnimDuration: 2.0,
+      rescueReason: "",
       score: 0,
       distance: 0,
       fuel: 100,
@@ -1287,14 +1463,63 @@
         return;
       }
       if (state.flyCooldown > 0) {
-        addPopupText(`⏳ Terbang ${state.flyCooldown.toFixed(1)}s`, "#fbbf24", state.laneVisual);
+        addPopupText(`⏳ ${state.flyCooldown.toFixed(1)}s`, "#fbbf24", state.laneVisual);
         return;
       }
-      state.flyTimer = 2.5;
-      state.flyCooldown = 5.0;
+      state.flyTimer = 2.0;
+      state.flyCooldown = 1.4;
       state.score += 20;
       SFX.playFly();
-      addPopupText("✈️ TERBANG! (+20)", "#34d399", state.laneVisual);
+      addPopupText("✈️ LONCAT TERBANG! (+20)", "#34d399", state.laneVisual);
+      syncHud();
+    }
+
+    function handleOutOfResources(reasonText) {
+      const remaining = MAX_HONDA_CARE_USES - state.rescueUsedCount;
+      if (remaining > 0) {
+        state.mode = "rescue_prompt";
+        state.rescueReason = reasonText;
+        state.shakeTimer = 0;
+        appShell.style.transform = "";
+        SFX.updateContinuous(false, 0, false, false, false);
+        rescuePromptTitle.textContent = `${reasonText} Panggil Honda Care?`;
+        rescueRemainingText.textContent = `${remaining}/${MAX_HONDA_CARE_USES}`;
+        rescuePromptModal.classList.add("active");
+      } else {
+        finishRunAndOpenScoreModal(reasonText);
+      }
+    }
+
+    function startHondaCareRescueAnimation() {
+      if (state.mode !== "rescue_prompt") return;
+      if (state.rescueUsedCount >= MAX_HONDA_CARE_USES) {
+        rescuePromptModal.classList.remove("active");
+        finishRunAndOpenScoreModal(state.rescueReason || "🏁 Perjalanan Selesai!");
+        return;
+      }
+
+      SFX.unlock();
+      state.rescueUsedCount += 1;
+      state.mode = "rescuing";
+      state.rescueAnimDuration = 2.0;
+      state.rescueAnimTimer = 2.0;
+      rescuePromptModal.classList.remove("active");
+      rescueBanner.classList.add("active");
+      rescueBannerSub.textContent = `Mekanik Honda Care merapat... 2.0s (Sisa ${MAX_HONDA_CARE_USES - state.rescueUsedCount}x)`;
+
+      // Clear nearby obstacles ahead so player resumes safely
+      state.obstacles = state.obstacles.filter((o) => o.t < 0.42 || o.t > 1.02);
+      SFX.playPickup("wrench");
+    }
+
+    function completeHondaCareRescue() {
+      state.fuel = Math.max(state.fuel, 75);
+      state.health = Math.max(state.health, Math.round(state.maxHealth * 0.75));
+      state.powerups.shield = Math.max(state.powerups.shield, 3.0);
+      rescueBanner.classList.remove("active");
+      state.mode = "playing";
+      SFX.playRescue();
+      addPopupText("🛠️ HONDA CARE SELESAI! (+75% Pulih)", "#4ade80", state.laneVisual);
       syncHud();
     }
 
@@ -1336,13 +1561,24 @@
       });
     }
 
-    // Realistic Rear-View Bike & Rider Drawing
-    function drawRearBike(c, bike, cx, cy, scale, isPlayer = false, flyLift = 0) {
+    // Draws rider + bike; supports custom white uniform + red helmet for Honda Care mechanic
+    function drawRiderAndBike(c, opts) {
+      const {
+        cx,
+        cy,
+        scale,
+        bodyColor,
+        accentColor,
+        jacketColor,
+        helmetColor,
+        isPlayer = false,
+        flyLift = 0
+      } = opts;
+
       c.save();
       c.translate(cx, cy);
       c.scale(scale, scale);
 
-      // Ground shadow stays on road surface so altitude is clearly visible when flying
       c.fillStyle = flyLift > 0 ? "rgba(0, 0, 0, 0.24)" : "rgba(0, 0, 0, 0.42)";
       c.beginPath();
       c.ellipse(0, 27, flyLift > 0 ? 17 : 23, flyLift > 0 ? 5.5 : 7.5, 0, 0, Math.PI * 2);
@@ -1404,36 +1640,16 @@
       c.fill();
 
       const bodyGrad = c.createLinearGradient(-15, -12, 15, 2);
-      bodyGrad.addColorStop(0, bike.bodyColor);
-      bodyGrad.addColorStop(0.5, bike.bodyColor);
-      bodyGrad.addColorStop(1, "#0f172a");
+      bodyGrad.addColorStop(0, bodyColor);
+      bodyGrad.addColorStop(0.5, bodyColor);
+      bodyGrad.addColorStop(1, "#cbd5e1");
       c.fillStyle = bodyGrad;
       c.beginPath();
       c.roundRect(-14, -12, 28, 15, 6);
       c.fill();
-
-      if (bike.id === "pcx-160" || bike.id === "adv-160") {
-        c.fillStyle = bike.accentColor;
-        c.beginPath();
-        c.roundRect(-16, -14, 32, 4.5, 2);
-        c.fill();
-      } else if (bike.id === "stylo-160") {
-        c.fillStyle = bike.accentColor;
-        c.beginPath();
-        c.roundRect(-15, -13, 30, 3.5, 2);
-        c.fill();
-      } else if (bike.id === "cbr-150r") {
-        c.fillStyle = bike.accentColor;
-        c.beginPath();
-        c.moveTo(-11, -14);
-        c.lineTo(0, -18);
-        c.lineTo(11, -14);
-        c.closePath();
-        c.fill();
-      } else if (bike.id === "crf150l") {
-        c.fillStyle = bike.accentColor;
-        c.fillRect(-7, -17, 14, 4);
-      }
+      c.strokeStyle = "rgba(15, 23, 42, 0.25)";
+      c.lineWidth = 1;
+      c.stroke();
 
       c.fillStyle = "#ef4444";
       c.beginPath();
@@ -1446,12 +1662,15 @@
       c.fillRect(-13, -3.5, 3.5, 3);
       c.fillRect(9.5, -3.5, 3.5, 3);
 
-      c.fillStyle = bike.jacketColor;
+      c.fillStyle = jacketColor;
       c.beginPath();
       c.roundRect(-13, -30, 26, 18, 7);
       c.fill();
+      c.strokeStyle = "rgba(15, 23, 42, 0.28)";
+      c.lineWidth = 1.1;
+      c.stroke();
 
-      c.strokeStyle = bike.accentColor;
+      c.strokeStyle = accentColor;
       c.lineWidth = 2;
       c.beginPath();
       c.moveTo(-10, -25);
@@ -1462,15 +1681,15 @@
       c.fillStyle = "#0f172a";
       c.fillRect(-6, -32, 12, 4);
 
-      c.fillStyle = bike.id === "pcx-160" ? "#1e293b" : bike.bodyColor;
+      c.fillStyle = helmetColor;
       c.beginPath();
       c.arc(0, -39, 11.5, 0, Math.PI * 2);
       c.fill();
-      c.strokeStyle = "rgba(255,255,255,0.55)";
+      c.strokeStyle = "rgba(255,255,255,0.65)";
       c.lineWidth = 1.4;
       c.stroke();
 
-      c.fillStyle = bike.accentColor;
+      c.fillStyle = accentColor;
       c.beginPath();
       c.roundRect(-6, -49, 12, 3.5, 1.5);
       c.fill();
@@ -1505,6 +1724,44 @@
       }
 
       c.restore();
+    }
+
+    function drawRearBike(c, bike, cx, cy, scale, isPlayer = false, flyLift = 0) {
+      drawRiderAndBike(c, {
+        cx,
+        cy,
+        scale,
+        bodyColor: bike.bodyColor,
+        accentColor: bike.accentColor,
+        jacketColor: bike.jacketColor,
+        helmetColor: bike.id === "pcx-160" ? "#1e293b" : bike.bodyColor,
+        isPlayer,
+        flyLift
+      });
+    }
+
+    // Honda Care Rescue Bike: white bike + mechanic in white uniform + red helmet
+    function drawHondaCareMechanic(c, cx, cy, scale, progress) {
+      drawRiderAndBike(c, {
+        cx,
+        cy,
+        scale,
+        bodyColor: "#ffffff",
+        accentColor: "#dc2626",
+        jacketColor: "#f8fafc",
+        helmetColor: "#dc2626",
+        isPlayer: false,
+        flyLift: 0
+      });
+
+      // Wrench / repair spark accent during mid-rescue
+      if (progress > 0.25 && progress < 0.92) {
+        c.save();
+        c.translate(cx + 22 * scale, cy - 18 * scale);
+        c.font = `${Math.max(12, Math.round(16 * scale))}px sans-serif`;
+        c.fillText("🔧", 0, 0);
+        c.restore();
+      }
     }
 
     function renderBikeCards() {
@@ -1578,10 +1835,10 @@
       return { x: centerX, y, halfWidth, scale, persp };
     }
 
-    function startGame() {
+    function prepareReadyState() {
       SFX.unlock();
       const bike = getSelectedBike();
-      state.mode = "playing";
+      state.mode = "ready";
       state.lane = 0;
       state.laneVisual = 0;
       state.flyTimer = 0;
@@ -1589,15 +1846,18 @@
       state.flyHeightVisual = 0;
       state.shakeTimer = 0;
       state.shakeIntensity = 0;
+      state.rescueUsedCount = 0;
+      state.rescueAnimTimer = 0;
+      state.rescueReason = "";
       state.score = 0;
       state.distance = 0;
       state.fuel = 100;
       state.maxHealth = bike.healthMax;
       state.health = bike.healthMax;
-      state.speed = 270 * bike.speedBonus;
-      state.spawnObstacleTimer = 0.8;
-      state.spawnItemTimer = 1.4;
-      state.spawnSceneryTimer = 0.15;
+      state.speed = 230 * bike.speedBonus;
+      state.spawnObstacleTimer = 1.2;
+      state.spawnItemTimer = 1.8;
+      state.spawnSceneryTimer = 0.2;
       state.obstacles = [];
       state.items = [];
       state.scenery = [];
@@ -1614,9 +1874,20 @@
       pauseModal.classList.remove("active");
       backConfirmModal.classList.remove("active");
       scoreModal.classList.remove("active");
+      rescuePromptModal.classList.remove("active");
+      rescueBanner.classList.remove("active");
       btnPause.textContent = "⏸ Pause";
-      swipeHint.style.display = "block";
+      readyTutorialBanner.classList.add("active");
 
+      SFX.updateContinuous(false, 0, false, false, false);
+      syncHud();
+    }
+
+    function beginActivePlay() {
+      if (state.mode !== "ready") return;
+      SFX.unlock();
+      state.mode = "playing";
+      readyTutorialBanner.classList.remove("active");
       syncHud();
     }
 
@@ -1692,13 +1963,15 @@
 
     function handleBackButton() {
       if (state.mode === "menu") return;
-      if (state.mode === "ended") {
+      if (state.mode === "ended" || state.mode === "ready") {
         returnToStartMenu();
         return;
       }
 
       state.mode = "modal_back";
       pauseModal.classList.remove("active");
+      rescuePromptModal.classList.remove("active");
+      rescueBanner.classList.remove("active");
       btnPause.textContent = "▶ Resume";
       SFX.updateContinuous(false, 0, false, false, false);
 
@@ -1716,10 +1989,13 @@
       state.mode = "menu";
       state.shakeTimer = 0;
       appShell.style.transform = "";
+      readyTutorialBanner.classList.remove("active");
+      rescueBanner.classList.remove("active");
       SFX.updateContinuous(false, 0, false, false, false);
       pauseModal.classList.remove("active");
       backConfirmModal.classList.remove("active");
       scoreModal.classList.remove("active");
+      rescuePromptModal.classList.remove("active");
       startOverlay.classList.add("active");
       btnPause.textContent = "⏸ Pause";
       loadLeaderboard();
@@ -1730,10 +2006,12 @@
       state.endReason = reasonText;
       state.shakeTimer = 0;
       appShell.style.transform = "";
+      readyTutorialBanner.classList.remove("active");
+      rescueBanner.classList.remove("active");
       SFX.updateContinuous(false, 0, false, false, false);
       pauseModal.classList.remove("active");
       backConfirmModal.classList.remove("active");
-      swipeHint.style.display = "none";
+      rescuePromptModal.classList.remove("active");
 
       const bike = getSelectedBike();
       const finalScore = Math.floor(state.score);
@@ -1778,13 +2056,42 @@
         }
       }
 
+      if (state.mode === "ready") {
+        const idleStep = (210 * dt) / 420;
+        state.scrollOffset = (state.scrollOffset + idleStep * 2.2) % 1;
+        state.wobblePhase += dt * 6;
+        state.spawnSceneryTimer -= dt;
+        if (state.spawnSceneryTimer <= 0) {
+          spawnScenery(0);
+          state.spawnSceneryTimer = 0.22;
+        }
+        for (let i = state.scenery.length - 1; i >= 0; i--) {
+          state.scenery[i].t += idleStep * 0.72;
+          if (state.scenery[i].t > 1.15) state.scenery.splice(i, 1);
+        }
+        SFX.updateContinuous(false, 0, false, false, false);
+        return;
+      }
+
+      // 2-second Honda Care mechanic rescue animation
+      if (state.mode === "rescuing") {
+        const gentleStep = (120 * dt) / 420;
+        state.scrollOffset = (state.scrollOffset + gentleStep * 2.2) % 1;
+        state.rescueAnimTimer = Math.max(0, state.rescueAnimTimer - dt);
+        rescueBannerSub.textContent = `Mekanik Honda Care memperbaiki... ${state.rescueAnimTimer.toFixed(1)}s`;
+        SFX.updateContinuous(false, 0, false, false, false);
+        if (state.rescueAnimTimer <= 0) {
+          completeHondaCareRescue();
+        }
+        return;
+      }
+
       if (state.mode !== "playing") {
         SFX.updateContinuous(false, 0, false, false, false);
         return;
       }
 
       const bike = getSelectedBike();
-      swipeHint.style.display = "none";
 
       state.autoCycleTimer += dt;
       if (state.autoCycleTimer >= 22) {
@@ -1800,8 +2107,8 @@
 
       if (state.flyTimer > 0) state.flyTimer = Math.max(0, state.flyTimer - dt);
       if (state.flyCooldown > 0) state.flyCooldown = Math.max(0, state.flyCooldown - dt);
-      const targetFlyHeight = state.flyTimer > 0 ? 44 : 0;
-      state.flyHeightVisual += (targetFlyHeight - state.flyHeightVisual) * Math.min(1, dt * 12);
+      const targetFlyHeight = state.flyTimer > 0 ? 42 : 0;
+      state.flyHeightVisual += (targetFlyHeight - state.flyHeightVisual) * Math.min(1, dt * 14);
 
       if (state.powerups.shield > 0) state.powerups.shield = Math.max(0, state.powerups.shield - dt);
       if (state.powerups.magnet > 0) state.powerups.magnet = Math.max(0, state.powerups.magnet - dt);
@@ -1832,7 +2139,7 @@
       state.fuel = Math.max(0, state.fuel - fuelDrainPerSec * dt);
       if (state.fuel <= 0) {
         syncHud();
-        finishRunAndOpenScoreModal("⛽ Bensin Habis!");
+        handleOutOfResources("⛽ Bensin Habis!");
         return;
       }
 
@@ -1881,7 +2188,7 @@
           state.obstacles.splice(i, 1);
           if (state.health <= 0) {
             syncHud();
-            finishRunAndOpenScoreModal("💥 Health Motor Habis!");
+            handleOutOfResources("💥 Health Motor Habis!");
             return;
           }
           continue;
@@ -1966,6 +2273,8 @@
       hudHealthBar.style.width = `${healthPct}%`;
 
       const chips = [];
+      const careLeft = Math.max(0, MAX_HONDA_CARE_USES - state.rescueUsedCount);
+      chips.push(`<span class="powerup-chip">🛠️ Care ${careLeft}/${MAX_HONDA_CARE_USES}</span>`);
       if (state.flyTimer > 0) chips.push(`<span class="powerup-chip fly">✈️ Terbang ${state.flyTimer.toFixed(1)}s</span>`);
       else if (state.flyCooldown > 0) chips.push(`<span class="powerup-chip">⏳ Terbang ${state.flyCooldown.toFixed(1)}s</span>`);
       if (state.powerups.shield > 0) chips.push(`<span class="powerup-chip">🛡️ Shield ${state.powerups.shield.toFixed(1)}s</span>`);
@@ -2078,6 +2387,16 @@
       const swayX = Math.sin(state.wobblePhase) * (state.weather === "rain" ? 2.5 : 1.2);
       drawRearBike(ctx, bike, playerPt.x + swayX, playerPt.y, playerPt.scale * 1.18, true, state.flyHeightVisual);
 
+      // Honda Care 2s rescue animation: white bike + white-clad mechanic + red helmet
+      if (state.mode === "rescuing") {
+        const progress = 1 - state.rescueAnimTimer / state.rescueAnimDuration;
+        const approachT = Math.min(0.84, 0.16 + progress * 0.78);
+        const sideOffset = progress < 0.65 ? 0.34 : 0.24;
+        const careLane = state.laneVisual + (state.laneVisual <= 0.5 ? sideOffset : -sideOffset);
+        const carePt = projectRoad(approachT, careLane, w, h);
+        drawHondaCareMechanic(ctx, carePt.x, carePt.y, carePt.scale * 1.15, progress);
+      }
+
       state.popups.forEach((p) => {
         const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
         ctx.save();
@@ -2118,7 +2437,7 @@
           ctx.moveTo(drop.x, drop.y);
           ctx.lineTo(drop.x - 2, drop.y + drop.len);
           ctx.stroke();
-          if (state.mode === "playing") {
+          if (state.mode === "playing" || state.mode === "ready" || state.mode === "rescuing") {
             drop.y += drop.speed * (1 / 60);
             drop.x -= 45 * (1 / 60);
             if (drop.y > h) {
@@ -2356,14 +2675,20 @@
       ctx.restore();
     }
 
-    // Gesture Controls: Swipe Left/Right + Swipe Up to Fly
     let pointerStartX = null;
     let pointerStartY = null;
     let pointerActionDone = false;
 
     canvas.addEventListener("pointerdown", (e) => {
-      if (state.mode !== "playing") return;
       SFX.unlock();
+      if (state.mode === "ready") {
+        beginActivePlay();
+        pointerStartX = e.clientX;
+        pointerStartY = e.clientY;
+        pointerActionDone = false;
+        return;
+      }
+      if (state.mode !== "playing") return;
       pointerStartX = e.clientX;
       pointerStartY = e.clientY;
       pointerActionDone = false;
@@ -2398,6 +2723,13 @@
     });
 
     window.addEventListener("keydown", (e) => {
+      if (state.mode === "ready") {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight" || e.key === "ArrowUp" || e.key === " " || e.key === "Enter") {
+          e.preventDefault();
+          beginActivePlay();
+        }
+        return;
+      }
       if (state.mode === "playing") {
         if (e.key === "ArrowLeft") {
           state.lane = Math.max(-1, state.lane - 1);
@@ -2544,6 +2876,12 @@
       }
     });
 
+    btnCallHondaCare.addEventListener("click", startHondaCareRescueAnimation);
+    btnDeclineHondaCare.addEventListener("click", () => {
+      rescuePromptModal.classList.remove("active");
+      finishRunAndOpenScoreModal(state.rescueReason || "🏁 Perjalanan Selesai!");
+    });
+
     btnSound.addEventListener("click", () => {
       SFX.muted = !SFX.muted;
       localStorage.setItem(LOCAL_MUTE_KEY, SFX.muted ? "1" : "0");
@@ -2556,7 +2894,7 @@
       }
     });
 
-    btnStartGame.addEventListener("click", startGame);
+    btnStartGame.addEventListener("click", prepareReadyState);
     btnRefreshLb.addEventListener("click", loadLeaderboard);
 
     btnPause.addEventListener("click", () => {
@@ -2579,7 +2917,7 @@
     });
     btnDiscardAndMenu.addEventListener("click", returnToStartMenu);
 
-    btnPlayAgain.addEventListener("click", startGame);
+    btnPlayAgain.addEventListener("click", prepareReadyState);
     btnBackToStart.addEventListener("click", returnToStartMenu);
 
     timePills.addEventListener("click", (e) => {
