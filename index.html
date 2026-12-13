@@ -214,19 +214,19 @@
       display: none;
       flex-direction: column;
       overflow-y: auto;
-      padding: 14px 14px 30px;
-      gap: 13px;
+      padding: 12px 12px 28px;
+      gap: 11px;
     }
 
     .overlay.active {
       display: flex;
     }
 
-    /* Arcade Racing Game Header */
+    /* Arcade Racing Game Header (No Clipping) */
     .game-hero-header {
       position: relative;
-      border-radius: 16px;
-      padding: 16px 14px 15px;
+      border-radius: 14px;
+      padding: 14px 12px 12px;
       background:
         repeating-linear-gradient(
           -45deg,
@@ -237,11 +237,10 @@
         ),
         linear-gradient(135deg, #111827 0%, #1e1b4b 45%, #7f1d1d 100%);
       border: 2px solid #ef4444;
-      box-shadow:
-        0 10px 28px rgba(220, 38, 38, 0.35),
-        inset 0 0 24px rgba(239, 68, 68, 0.25);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.32);
       overflow: hidden;
       text-align: center;
+      flex-shrink: 0;
     }
 
     .game-hero-header::before {
@@ -250,103 +249,156 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 5px;
+      height: 4px;
       background: repeating-linear-gradient(
         90deg,
         #ffffff 0px,
-        #ffffff 10px,
-        #dc2626 10px,
-        #dc2626 20px
+        #ffffff 9px,
+        #dc2626 9px,
+        #dc2626 18px
       );
     }
 
     .hero-top-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(15, 23, 42, 0.85);
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.88);
       border: 1px solid rgba(250, 204, 21, 0.5);
       color: #facc15;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 900;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .hero-game-title {
-      font-size: 30px;
+      font-size: 24px;
       font-weight: 900;
       font-style: italic;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      padding: 2px 4px;
       text-transform: uppercase;
       color: #ffffff;
-      text-shadow:
-        0 3px 0 #b91c1c,
-        0 6px 14px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 0 #991b1b;
     }
 
     .hero-game-title span {
       color: #facc15;
-      text-shadow:
-        0 3px 0 #b45309,
-        0 6px 14px rgba(0, 0, 0, 0.75);
+      text-shadow: 0 2px 0 #92400e;
     }
 
     .hero-tagline {
-      margin-top: 7px;
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 11px;
       font-weight: 600;
       color: #e2e8f0;
+      line-height: 1.35;
     }
 
     .section-card {
       background: rgba(15, 23, 42, 0.94);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 13px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .section-title {
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 800;
       color: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
     }
 
     .section-note {
-      font-size: 11px;
+      font-size: 10.5px;
       color: #94a3b8;
+    }
+
+    /* Compact 3-Column Bike Grid (1 Row = 3 Bikes) */
+    .bike-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .bike-card {
+      background: var(--card-white);
+      color: var(--ink-dark);
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .bike-card:hover {
+      transform: translateY(-1px);
+    }
+
+    .bike-card.selected {
+      border-color: var(--honda-red);
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35);
+      background: #fff5f5;
+    }
+
+    .bike-card canvas.bike-preview {
+      width: 56px;
+      height: 56px;
+      display: block;
+    }
+
+    .bike-name {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--ink-dark);
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .bike-spec {
+      font-size: 9px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.15;
     }
 
     /* Tutorial & Legend List */
     .guide-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .guide-group {
       background: rgba(30, 41, 59, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-      padding: 9px 10px;
+      border-radius: 9px;
+      padding: 8px 9px;
     }
 
     .guide-group-title {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .guide-group-title.good {
@@ -365,64 +417,14 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      font-size: 11px;
+      gap: 3px;
+      font-size: 10.5px;
       color: #e2e8f0;
       line-height: 1.35;
     }
 
     .guide-items li strong {
       color: #ffffff;
-    }
-
-    /* High-Contrast White Bike Cards */
-    .bike-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 9px;
-    }
-
-    .bike-card {
-      background: var(--card-white);
-      color: var(--ink-dark);
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      padding: 9px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
-    }
-
-    .bike-card:hover {
-      transform: translateY(-1px);
-    }
-
-    .bike-card.selected {
-      border-color: var(--honda-red);
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.34);
-    }
-
-    .bike-card canvas.bike-preview {
-      width: 84px;
-      height: 84px;
-      display: block;
-    }
-
-    .bike-name {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--ink-dark);
-      text-align: center;
-    }
-
-    .bike-spec {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      text-align: center;
     }
 
     /* Quick Environment Preview Controls */
@@ -440,9 +442,9 @@
 
     .pill-btn {
       flex: 1;
-      min-width: 58px;
-      padding: 6px 8px;
-      font-size: 11px;
+      min-width: 52px;
+      padding: 5px 6px;
+      font-size: 10.5px;
       font-weight: 800;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -459,18 +461,19 @@
 
     .btn-primary-lg {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 16px;
       border-radius: 12px;
       border: 1px solid #fca5a5;
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #ffffff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 900;
       font-style: italic;
       letter-spacing: 0.03em;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 8px 22px rgba(220, 38, 38, 0.42);
+      flex-shrink: 0;
     }
 
     .btn-primary-lg:active {
@@ -493,19 +496,19 @@
     .lb-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 11.5px;
     }
 
     .lb-table th,
     .lb-table td {
-      padding: 7px 6px;
+      padding: 6px 5px;
       text-align: left;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .lb-table th {
       color: #94a3b8;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
     }
 
@@ -721,7 +724,7 @@
         <div id="bikeGrid" class="bike-grid"></div>
       </div>
 
-      <!-- Clear Tutorial & Item / Power-Up / Obstacle List -->
+      <!-- Tutorial & Item / Power-Up / Obstacle List -->
       <div class="section-card">
         <div class="section-title">
           <span>📋 Panduan Main &amp; Daftar Item / Bahaya</span>
@@ -887,7 +890,7 @@
       {
         id: "beat-street",
         name: "BeAT Street",
-        spec: "Lincah & Gesit • Hemat BBM",
+        spec: "Irit & Gesit",
         bodyColor: "#1e293b",
         accentColor: "#f59e0b",
         jacketColor: "#334155",
@@ -898,7 +901,7 @@
       {
         id: "revo-x",
         name: "Revo X",
-        spec: "Cub Tangguh • Super Irit",
+        spec: "Cub Super Irit",
         bodyColor: "#dc2626",
         accentColor: "#f8fafc",
         jacketColor: "#1e293b",
@@ -909,7 +912,7 @@
       {
         id: "vario-160",
         name: "Vario 160",
-        spec: "Sporty Matic • Seimbang",
+        spec: "Sporty Seimbang",
         bodyColor: "#b91c1c",
         accentColor: "#f8fafc",
         jacketColor: "#111827",
@@ -920,7 +923,7 @@
       {
         id: "pcx-160",
         name: "PCX 160",
-        spec: "Elegan & Halus • Tangki Besar",
+        spec: "Tangki Besar",
         bodyColor: "#f8fafc",
         accentColor: "#b45309",
         jacketColor: "#1e293b",
@@ -931,7 +934,7 @@
       {
         id: "adv-160",
         name: "ADV 160",
-        spec: "Adventure • Suspensi Kokoh",
+        spec: "Suspensi Kokoh",
         bodyColor: "#d97706",
         accentColor: "#111827",
         jacketColor: "#1f2937",
@@ -942,7 +945,7 @@
       {
         id: "cbr-150r",
         name: "CBR 150R",
-        spec: "Racing • Top Speed Tinggi",
+        spec: "Top Speed",
         bodyColor: "#dc2626",
         accentColor: "#ffffff",
         jacketColor: "#991b1b",
@@ -953,7 +956,7 @@
       {
         id: "crf150l",
         name: "CRF150L",
-        spec: "Dual Purpose • Tahan Banting",
+        spec: "Tahan Banting",
         bodyColor: "#ef4444",
         accentColor: "#ffffff",
         jacketColor: "#1e293b",
@@ -1247,11 +1250,11 @@
         card.className = "bike-card" + (bike.id === state.selectedBikeId ? " selected" : "");
 
         const pCanvas = document.createElement("canvas");
-        pCanvas.width = 84;
-        pCanvas.height = 84;
+        pCanvas.width = 56;
+        pCanvas.height = 56;
         pCanvas.className = "bike-preview";
         const pCtx = pCanvas.getContext("2d");
-        drawRearBike(pCtx, bike, 42, 61, 1.06, false);
+        drawRearBike(pCtx, bike, 28, 42, 0.72, false);
 
         const nameEl = document.createElement("div");
         nameEl.className = "bike-name";
@@ -1475,7 +1478,6 @@
     }
 
     function updateGame(dt) {
-      // Update popups even briefly after event
       for (let i = state.popups.length - 1; i >= 0; i--) {
         const p = state.popups[i];
         p.life -= dt;
@@ -1759,7 +1761,6 @@
       const swayX = Math.sin(state.wobblePhase) * (state.weather === "rain" ? 2.5 : 1.2);
       drawRearBike(ctx, bike, playerPt.x + swayX, playerPt.y, playerPt.scale * 1.18, true);
 
-      // Draw Floating Feedback Popups (+Bensin / -Health / Power-Up)
       state.popups.forEach((p) => {
         const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
         ctx.save();
