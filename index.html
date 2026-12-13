@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Honda One Heart Rider: Tamiang Layang Dash</title>
+  <title>SWIPE HONDA-MU | Honda Trio Motor Tamiang Layang</title>
   <style>
     :root {
-      --honda-red: #cc0000;
-      --honda-red-dark: #990000;
-      --dark-bg: #0b1120;
-      --panel-bg: #111827;
+      --honda-red: #dc2626;
+      --honda-red-dark: #991b1b;
+      --dark-bg: #070b14;
+      --panel-bg: #0f172a;
       --card-white: #ffffff;
       --ink-dark: #0f172a;
       --ink-muted: #475569;
@@ -47,6 +47,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.75);
     }
 
     canvas#gameCanvas {
@@ -68,7 +69,7 @@
       flex-direction: column;
       gap: 7px;
       pointer-events: none;
-      background: linear-gradient(to bottom, rgba(9, 13, 22, 0.85), rgba(9, 13, 22, 0));
+      background: linear-gradient(to bottom, rgba(7, 11, 20, 0.88), rgba(7, 11, 20, 0));
     }
 
     .hud-top-row {
@@ -87,9 +88,9 @@
 
     .btn-hud {
       border: 1px solid rgba(255, 255, 255, 0.24);
-      background: rgba(15, 23, 42, 0.88);
+      background: rgba(15, 23, 42, 0.9);
       color: #ffffff;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 12px;
       padding: 6px 10px;
       border-radius: 9px;
@@ -105,20 +106,20 @@
     }
 
     .btn-hud.primary {
-      background: var(--honda-red);
-      border-color: #ff4d4d;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      border-color: #fca5a5;
     }
 
     .hud-stats {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 12px;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.85);
-      padding: 6px 10px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 6px 11px;
       border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .stat-pill span {
@@ -132,8 +133,8 @@
     }
 
     .gauge-box {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 9px;
       padding: 5px 8px;
     }
@@ -142,7 +143,7 @@
       display: flex;
       justify-content: space-between;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 4px;
     }
 
@@ -180,10 +181,10 @@
 
     .env-badge {
       font-size: 11px;
-      font-weight: 700;
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 3px 8px;
+      font-weight: 800;
+      background: rgba(15, 23, 42, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
       border-radius: 999px;
     }
 
@@ -195,12 +196,12 @@
 
     .powerup-chip {
       font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
+      font-weight: 800;
+      padding: 3px 9px;
       border-radius: 999px;
-      background: rgba(2, 132, 199, 0.9);
+      background: rgba(2, 132, 199, 0.92);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
 
     /* Overlay Screens */
@@ -208,51 +209,102 @@
       position: absolute;
       inset: 0;
       z-index: 20;
-      background: rgba(9, 13, 22, 0.92);
-      backdrop-filter: blur(6px);
+      background: radial-gradient(circle at top, rgba(30, 41, 59, 0.94), rgba(7, 11, 20, 0.97));
+      backdrop-filter: blur(8px);
       display: none;
       flex-direction: column;
       overflow-y: auto;
-      padding: 16px 14px 28px;
-      gap: 14px;
+      padding: 14px 14px 30px;
+      gap: 13px;
     }
 
     .overlay.active {
       display: flex;
     }
 
-    .brand-banner {
-      background: linear-gradient(135deg, var(--honda-red), var(--honda-red-dark));
-      border-radius: 14px;
-      padding: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    /* Arcade Racing Game Header */
+    .game-hero-header {
+      position: relative;
+      border-radius: 16px;
+      padding: 16px 14px 15px;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 8px,
+          transparent 8px,
+          transparent 16px
+        ),
+        linear-gradient(135deg, #111827 0%, #1e1b4b 45%, #7f1d1d 100%);
+      border: 2px solid #ef4444;
+      box-shadow:
+        0 10px 28px rgba(220, 38, 38, 0.35),
+        inset 0 0 24px rgba(239, 68, 68, 0.25);
+      overflow: hidden;
+      text-align: center;
     }
 
-    .brand-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #fecaca;
+    .game-hero-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ffffff 0px,
+        #ffffff 10px,
+        #dc2626 10px,
+        #dc2626 20px
+      );
     }
 
-    .brand-title {
-      font-size: 20px;
+    .hero-top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      color: #facc15;
+      font-size: 10px;
       font-weight: 900;
-      line-height: 1.2;
-      margin-top: 2px;
-      color: #ffffff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
     }
 
-    .brand-sub {
+    .hero-game-title {
+      font-size: 30px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 #b91c1c,
+        0 6px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-game-title span {
+      color: #facc15;
+      text-shadow:
+        0 3px 0 #b45309,
+        0 6px 14px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-tagline {
+      margin-top: 7px;
       font-size: 12px;
-      color: #fff1f2;
-      margin-top: 4px;
+      font-weight: 600;
+      color: #e2e8f0;
     }
 
     .section-card {
-      background: rgba(17, 24, 39, 0.95);
+      background: rgba(15, 23, 42, 0.94);
       border: 1px solid var(--border-subtle);
       border-radius: 14px;
       padding: 12px;
@@ -275,6 +327,54 @@
       color: #94a3b8;
     }
 
+    /* Tutorial & Legend List */
+    .guide-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .guide-group {
+      background: rgba(30, 41, 59, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .guide-group-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+
+    .guide-group-title.good {
+      color: #4ade80;
+    }
+
+    .guide-group-title.power {
+      color: #38bdf8;
+    }
+
+    .guide-group-title.danger {
+      color: #fca5a5;
+    }
+
+    .guide-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+
+    .guide-items li strong {
+      color: #ffffff;
+    }
+
     /* High-Contrast White Bike Cards */
     .bike-grid {
       display: grid;
@@ -287,11 +387,11 @@
       color: var(--ink-dark);
       border: 2px solid #cbd5e1;
       border-radius: 12px;
-      padding: 9px;
+      padding: 9px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
@@ -302,18 +402,18 @@
 
     .bike-card.selected {
       border-color: var(--honda-red);
-      box-shadow: 0 0 0 3px rgba(204, 0, 0, 0.28);
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.34);
     }
 
     .bike-card canvas.bike-preview {
-      width: 78px;
-      height: 78px;
+      width: 84px;
+      height: 84px;
       display: block;
     }
 
     .bike-name {
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 900;
       color: var(--ink-dark);
       text-align: center;
     }
@@ -343,7 +443,7 @@
       min-width: 58px;
       padding: 6px 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       border-radius: 8px;
       border: 1px solid rgba(255, 255, 255, 0.2);
       background: #1e293b;
@@ -353,22 +453,24 @@
 
     .pill-btn.active {
       background: var(--honda-red);
-      border-color: #ff6b6b;
+      border-color: #fca5a5;
       color: #ffffff;
     }
 
     .btn-primary-lg {
       width: 100%;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: 12px;
-      border: none;
-      background: linear-gradient(135deg, #dc2626, #991b1b);
+      border: 1px solid #fca5a5;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
       color: #ffffff;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 900;
-      letter-spacing: 0.02em;
+      font-style: italic;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.35);
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.42);
     }
 
     .btn-primary-lg:active {
@@ -427,13 +529,13 @@
       font-weight: 800;
     }
 
-    /* Modal Dialogs (Pause, Back Confirmation, Score Submission) */
+    /* Modal Dialogs */
     .modal-backdrop {
       position: absolute;
       inset: 0;
       z-index: 30;
-      background: rgba(2, 6, 23, 0.82);
-      backdrop-filter: blur(4px);
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(5px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -454,7 +556,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
     }
 
     .modal-title {
@@ -540,16 +642,16 @@
 
     .swipe-hint {
       position: absolute;
-      bottom: 14px;
+      bottom: 16px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 8;
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #facc15;
       font-size: 11px;
-      font-weight: 700;
-      padding: 6px 12px;
+      font-weight: 800;
+      padding: 6px 14px;
       border-radius: 999px;
       pointer-events: none;
       white-space: nowrap;
@@ -601,14 +703,14 @@
       </div>
     </header>
 
-    <div id="swipeHint" class="swipe-hint">↔ Geser (Swipe) Kiri / Kanan untuk Pindah Lajur</div>
+    <div id="swipeHint" class="swipe-hint">↔ GESER (SWIPE) KIRI / KANAN UNTUK PINDAH LAJUR</div>
 
     <!-- Start / Lobby Overlay -->
     <section id="startOverlay" class="overlay active">
-      <div class="brand-banner">
-        <div class="brand-tag">Honda Trio Motor Tamiang Layang • Satu Hati</div>
-        <div class="brand-title">Honda One Heart Rider: Tamiang Layang Dash</div>
-        <div class="brand-sub">Geser kiri/kanan untuk hindari lubang, mobil &amp; truk, jaga bensin &amp; health, lalu kejar Top 10!</div>
+      <div class="game-hero-header">
+        <div class="hero-top-pill">🏁 HONDA TRIO MOTOR TAMIANG LAYANG</div>
+        <h1 class="hero-game-title">SWIPE <span>HONDA-MU</span></h1>
+        <div class="hero-tagline">Gaspol di Jalur Tamiang Layang • Hindari Bahaya &amp; Kejar Top 10!</div>
       </div>
 
       <div class="section-card">
@@ -619,9 +721,44 @@
         <div id="bikeGrid" class="bike-grid"></div>
       </div>
 
+      <!-- Clear Tutorial & Item / Power-Up / Obstacle List -->
       <div class="section-card">
         <div class="section-title">
-          <span>Pratinjau Waktu &amp; Cuaca (Juga Berubah Otomatis)</span>
+          <span>📋 Panduan Main &amp; Daftar Item / Bahaya</span>
+          <span class="section-note">Swipe Kiri / Kanan</span>
+        </div>
+        <div class="guide-list">
+          <div class="guide-group">
+            <div class="guide-group-title good">✅ Item Survival (Wajib Diambil)</div>
+            <ul class="guide-items">
+              <li><strong>⛽ Jeriken Bensin:</strong> Menambah <strong>+30% Bensin</strong> &amp; <strong>+35 Skor</strong>.</li>
+              <li><strong>🔧 Kunci Bengkel:</strong> Memulihkan <strong>+30% Health Motor</strong> &amp; <strong>+45 Skor</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="guide-group">
+            <div class="guide-group-title power">⚡ Power-Ups (Efek Sementara)</div>
+            <ul class="guide-items">
+              <li><strong>🛡️ Shield (8 detik):</strong> Menangkis 1 kali tabrakan rintangan &amp; memberi <strong>+40 Skor</strong> saat aktif.</li>
+              <li><strong>🧲 Magnet (8 detik):</strong> Menarik item di jalur sekitar ke jalur motormu &amp; memberi <strong>+50 Skor</strong>.</li>
+              <li><strong>⚡ eSP+ Nitro (4,5 detik):</strong> Ngebut lebih kencang dengan bonus skor <strong>1,5x</strong> &amp; <strong>+75 Skor</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="guide-group">
+            <div class="guide-group-title danger">🚨 Obstacle / Rintangan (Hindari!)</div>
+            <ul class="guide-items">
+              <li><strong>🕳️ Lubang Jalan:</strong> Mengurangi <strong>-18% Health Motor</strong>.</li>
+              <li><strong>🚗 Mobil Merah / Kuning:</strong> Mengurangi <strong>-28% Health Motor</strong>.</li>
+              <li><strong>🚛 Truk Merah / Kuning:</strong> Mengurangi <strong>-36% Health Motor</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>Atur Waktu &amp; Cuaca Awal (Otomatis Berubah saat Main)</span>
         </div>
         <div class="env-controls">
           <div>
@@ -642,7 +779,7 @@
         </div>
       </div>
 
-      <button id="btnStartGame" class="btn-primary-lg" type="button">MULAI BERKENDARA</button>
+      <button id="btnStartGame" class="btn-primary-lg" type="button">🔥 GAS MULAI MAIN!</button>
 
       <div class="section-card">
         <div class="section-title">
@@ -672,10 +809,10 @@
       <div class="modal-card">
         <div class="modal-title">⏸ Game Dijeda (Pause)</div>
         <div class="modal-desc">
-          Waktu, laju jalan, konsumsi bensin, serta durasi power-up dan cuaca dihentikan sementara.
+          Laju jalan, konsumsi bensin, serta durasi power-up dan cuaca dihentikan sementara.
         </div>
         <div class="modal-actions">
-          <button id="btnResumeGame" class="btn-primary-lg" type="button">▶ Lanjutkan Main</button>
+          <button id="btnResumeGame" class="btn-primary-lg" type="button">▶ LANJUTKAN MAIN</button>
           <button id="btnPauseToMenu" class="btn-secondary-lg" type="button">Kembali ke Menu</button>
         </div>
       </div>
@@ -689,7 +826,7 @@
           Skor kamu saat ini <strong id="backModalScore">0</strong> (jarak <strong id="backModalDist">0</strong>m). Karena skor sudah mencapai minimal 500, kamu bisa menyimpannya ke Leaderboard sebelum kembali.
         </div>
         <div class="modal-actions">
-          <button id="btnSaveAndExit" class="btn-primary-lg" type="button">Simpan Skor &amp; Selesai</button>
+          <button id="btnSaveAndExit" class="btn-primary-lg" type="button">SIMPAN SKOR &amp; SELESAI</button>
           <button id="btnContinueFromBack" class="btn-secondary-lg" type="button">Lanjut Main</button>
           <button id="btnDiscardAndMenu" class="btn-secondary-lg" type="button">Buang &amp; Ke Menu</button>
         </div>
@@ -713,7 +850,7 @@
             <label class="form-label" for="playerWa4Input">4 Digit Terakhir WhatsApp (Opsional)</label>
             <input id="playerWa4Input" class="form-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{0,4}" placeholder="Contoh: 3104" />
           </div>
-          <button id="btnSubmitScore" class="btn-primary-lg" type="submit">Kirim Skor ke Leaderboard</button>
+          <button id="btnSubmitScore" class="btn-primary-lg" type="submit">KIRIM SKOR KE LEADERBOARD</button>
         </form>
 
         <div id="submitStatus" class="status-msg" style="display:none;"></div>
@@ -721,7 +858,7 @@
         <a
           id="waPromoLink"
           class="wa-link-btn"
-          href="https://wa.me/6285245563104?text=Halo%20Honda%20Trio%20Motor%20Tamiang%20Layang%2C%20saya%20baru%20main%20Tamiang%20Layang%20Dash%20dan%20ingin%20info%20promo%20motor%20Honda."
+          href="https://wa.me/6285245563104?text=Halo%20Honda%20Trio%20Motor%20Tamiang%20Layang%2C%20saya%20baru%20main%20Swipe%20Honda-mu%20dan%20ingin%20info%20promo%20motor%20Honda."
           target="_blank"
           rel="noopener noreferrer"
         >
@@ -739,13 +876,12 @@
   <script>
     // =========================================================================
     // KONFIGURASI GOOGLE APPS SCRIPT LEADERBOARD
-    // Ganti URL di bawah ini dengan URL Web App Google Apps Script Anda.
     // =========================================================================
     const GAS_WEBAPP_URL = "";
 
     const DEALER_WA_NUMBER = "6285245563104";
-    const LOCAL_NAME_KEY = "tamiang_layang_dash_last_name";
-    const LOCAL_LB_KEY = "tamiang_layang_dash_local_lb";
+    const LOCAL_NAME_KEY = "swipe_hondamu_last_name";
+    const LOCAL_LB_KEY = "swipe_hondamu_local_lb";
 
     const BIKES = [
       {
@@ -754,7 +890,7 @@
         spec: "Lincah & Gesit • Hemat BBM",
         bodyColor: "#1e293b",
         accentColor: "#f59e0b",
-        handleColor: "#334155",
+        jacketColor: "#334155",
         speedBonus: 1.04,
         fuelDrainMult: 0.92,
         healthMax: 100
@@ -765,7 +901,7 @@
         spec: "Cub Tangguh • Super Irit",
         bodyColor: "#dc2626",
         accentColor: "#f8fafc",
-        handleColor: "#1e293b",
+        jacketColor: "#1e293b",
         speedBonus: 1.0,
         fuelDrainMult: 0.85,
         healthMax: 110
@@ -774,9 +910,9 @@
         id: "vario-160",
         name: "Vario 160",
         spec: "Sporty Matic • Seimbang",
-        bodyColor: "#e11d48",
-        accentColor: "#111827",
-        handleColor: "#0f172a",
+        bodyColor: "#b91c1c",
+        accentColor: "#f8fafc",
+        jacketColor: "#111827",
         speedBonus: 1.08,
         fuelDrainMult: 1.0,
         healthMax: 105
@@ -787,7 +923,7 @@
         spec: "Elegan & Halus • Tangki Besar",
         bodyColor: "#f8fafc",
         accentColor: "#b45309",
-        handleColor: "#334155",
+        jacketColor: "#1e293b",
         speedBonus: 1.03,
         fuelDrainMult: 0.88,
         healthMax: 115
@@ -798,7 +934,7 @@
         spec: "Adventure • Suspensi Kokoh",
         bodyColor: "#d97706",
         accentColor: "#111827",
-        handleColor: "#1e293b",
+        jacketColor: "#1f2937",
         speedBonus: 1.05,
         fuelDrainMult: 0.96,
         healthMax: 130
@@ -807,9 +943,9 @@
         id: "cbr-150r",
         name: "CBR 150R",
         spec: "Racing • Top Speed Tinggi",
-        bodyColor: "#cc0000",
+        bodyColor: "#dc2626",
         accentColor: "#ffffff",
-        handleColor: "#0f172a",
+        jacketColor: "#991b1b",
         speedBonus: 1.15,
         fuelDrainMult: 1.08,
         healthMax: 95
@@ -820,7 +956,7 @@
         spec: "Dual Purpose • Tahan Banting",
         bodyColor: "#ef4444",
         accentColor: "#ffffff",
-        handleColor: "#dc2626",
+        jacketColor: "#1e293b",
         speedBonus: 1.06,
         fuelDrainMult: 0.98,
         healthMax: 135
@@ -881,13 +1017,12 @@
 
     // Game State
     const state = {
-      mode: "menu", // 'menu' | 'playing' | 'paused' | 'modal_back' | 'ended'
+      mode: "menu",
       selectedBikeId: "vario-160",
-      timeOfDay: "day", // 'day' | 'sunset' | 'night'
-      weather: "clear", // 'clear' | 'rain'
+      timeOfDay: "day",
+      weather: "clear",
       autoCycleTimer: 0,
-      lane: 0, // -1 left, 0 center, +1 right
-      targetLane: 0,
+      lane: 0,
       laneVisual: 0,
       wobblePhase: 0,
       score: 0,
@@ -903,6 +1038,7 @@
       obstacles: [],
       items: [],
       scenery: [],
+      popups: [],
       rainDrops: [],
       powerups: {
         shield: 0,
@@ -917,7 +1053,6 @@
       return BIKES.find((b) => b.id === state.selectedBikeId) || BIKES[2];
     }
 
-    // Canvas Sizing
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -939,85 +1074,165 @@
       }
     }
 
-    // Rear-view Bike Drawing Helper (used both on preview cards & on road)
+    function addPopupText(text, color = "#ffffff", laneOffset = state.laneVisual) {
+      const rect = canvas.getBoundingClientRect();
+      const pt = projectRoad(0.76, laneOffset, rect.width, rect.height);
+      state.popups.push({
+        text,
+        color,
+        x: pt.x,
+        y: pt.y - 38,
+        life: 1.05,
+        maxLife: 1.05
+      });
+    }
+
+    // Realistic Rear-View Bike & Rider Drawing
     function drawRearBike(c, bike, cx, cy, scale, isPlayer = false) {
       c.save();
       c.translate(cx, cy);
       c.scale(scale, scale);
 
-      // Shadow
-      c.fillStyle = "rgba(0, 0, 0, 0.35)";
+      c.fillStyle = "rgba(0, 0, 0, 0.42)";
       c.beginPath();
-      c.ellipse(0, 26, 22, 7, 0, 0, Math.PI * 2);
+      c.ellipse(0, 27, 23, 7.5, 0, 0, Math.PI * 2);
       c.fill();
 
-      // Rear Tire
-      c.fillStyle = "#0f172a";
+      c.strokeStyle = "#64748b";
+      c.lineWidth = 2.4;
       c.beginPath();
-      c.roundRect(-10, 4, 20, 22, 5);
-      c.fill();
-      c.strokeStyle = "#334155";
-      c.lineWidth = 1.5;
+      c.moveTo(-11, 2);
+      c.lineTo(-11, 18);
+      c.moveTo(11, 2);
+      c.lineTo(11, 18);
       c.stroke();
 
-      // Rear Fender & Tail Light
-      c.fillStyle = bike.bodyColor;
+      c.fillStyle = "#334155";
       c.beginPath();
-      c.roundRect(-13, -10, 26, 17, 6);
+      c.roundRect(11, 4, 6, 16, 2.5);
+      c.fill();
+      c.fillStyle = "#94a3b8";
+      c.fillRect(12, 5, 4, 2);
+
+      c.fillStyle = "#090d16";
+      c.beginPath();
+      c.roundRect(-9.5, 4, 19, 23, 5);
+      c.fill();
+      c.strokeStyle = "#334155";
+      c.lineWidth = 1.4;
+      c.stroke();
+
+      c.strokeStyle = "#1e293b";
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(0, 6);
+      c.lineTo(0, 25);
+      c.stroke();
+
+      c.fillStyle = "#0f172a";
+      c.beginPath();
+      c.roundRect(-8, 1, 16, 8, 2);
+      c.fill();
+      c.fillStyle = "#f8fafc";
+      c.fillRect(-5, 3, 10, 4);
+
+      c.strokeStyle = "#475569";
+      c.lineWidth = 2;
+      c.beginPath();
+      c.moveTo(-13, -24);
+      c.lineTo(-22, -29);
+      c.moveTo(13, -24);
+      c.lineTo(22, -29);
+      c.stroke();
+
+      c.fillStyle = "#0f172a";
+      c.beginPath();
+      c.roundRect(-27, -32, 7, 4.5, 2);
+      c.roundRect(20, -32, 7, 4.5, 2);
       c.fill();
 
-      // Tail light glow
-      c.fillStyle = "#ef4444";
-      c.fillRect(-7, -3, 14, 4);
+      const bodyGrad = c.createLinearGradient(-15, -12, 15, 2);
+      bodyGrad.addColorStop(0, bike.bodyColor);
+      bodyGrad.addColorStop(0.5, bike.bodyColor);
+      bodyGrad.addColorStop(1, "#0f172a");
+      c.fillStyle = bodyGrad;
+      c.beginPath();
+      c.roundRect(-14, -12, 28, 15, 6);
+      c.fill();
 
-      // Model-specific rear silhouette details
       if (bike.id === "pcx-160" || bike.id === "adv-160") {
-        // Wide maxi/adventure rear body + grab rail
         c.fillStyle = bike.accentColor;
-        c.fillRect(-15, -13, 30, 4);
+        c.beginPath();
+        c.roundRect(-16, -14, 32, 4.5, 2);
+        c.fill();
       } else if (bike.id === "cbr-150r") {
-        // Sharp tail cowl
         c.fillStyle = bike.accentColor;
-        c.fillRect(-9, -15, 18, 3);
+        c.beginPath();
+        c.moveTo(-11, -14);
+        c.lineTo(0, -18);
+        c.lineTo(11, -14);
+        c.closePath();
+        c.fill();
       } else if (bike.id === "crf150l") {
-        // High slim dual-sport tail
         c.fillStyle = bike.accentColor;
-        c.fillRect(-8, -17, 16, 4);
+        c.fillRect(-7, -17, 14, 4);
       }
 
-      // Gender-neutral rider torso, shoulders & helmet (rear view)
-      c.fillStyle = "#1e293b";
+      c.fillStyle = "#ef4444";
       c.beginPath();
-      c.roundRect(-12, -28, 24, 16, 7);
+      c.roundRect(-8, -4.5, 16, 4.5, 2);
+      c.fill();
+      c.fillStyle = "#fecaca";
+      c.fillRect(-5, -3.5, 10, 2);
+
+      c.fillStyle = "#f59e0b";
+      c.fillRect(-13, -3.5, 3.5, 3);
+      c.fillRect(9.5, -3.5, 3.5, 3);
+
+      c.fillStyle = bike.jacketColor;
+      c.beginPath();
+      c.roundRect(-13, -30, 26, 18, 7);
       c.fill();
 
-      // Rider shoulder accent stripe
       c.strokeStyle = bike.accentColor;
       c.lineWidth = 2;
       c.beginPath();
-      c.moveTo(-10, -22);
-      c.lineTo(10, -22);
+      c.moveTo(-10, -25);
+      c.lineTo(0, -20);
+      c.lineTo(10, -25);
       c.stroke();
 
-      // Helmet (rear shell)
+      c.fillStyle = "#0f172a";
+      c.fillRect(-6, -32, 12, 4);
+
       c.fillStyle = bike.id === "pcx-160" ? "#1e293b" : bike.bodyColor;
       c.beginPath();
-      c.arc(0, -35, 11, 0, Math.PI * 2);
+      c.arc(0, -39, 11.5, 0, Math.PI * 2);
       c.fill();
-      c.strokeStyle = "rgba(255,255,255,0.45)";
-      c.lineWidth = 1.5;
+      c.strokeStyle = "rgba(255,255,255,0.55)";
+      c.lineWidth = 1.4;
       c.stroke();
 
-      // Helmet racing/visor ridge hint
       c.fillStyle = bike.accentColor;
-      c.fillRect(-3, -45, 6, 4);
+      c.beginPath();
+      c.roundRect(-6, -49, 12, 3.5, 1.5);
+      c.fill();
 
-      // Shield visual effect if active on player
-      if (isPlayer && state.powerups.shield > 0) {
-        c.strokeStyle = "rgba(56, 189, 248, 0.9)";
-        c.lineWidth = 2.5;
+      if (isPlayer && state.powerups.nitro > 0) {
+        c.fillStyle = "#38bdf8";
         c.beginPath();
-        c.arc(0, -12, 34, 0, Math.PI * 2);
+        c.moveTo(12, 20);
+        c.lineTo(14, 34 + Math.random() * 8);
+        c.lineTo(16, 20);
+        c.closePath();
+        c.fill();
+      }
+
+      if (isPlayer && state.powerups.shield > 0) {
+        c.strokeStyle = "rgba(56, 189, 248, 0.92)";
+        c.lineWidth = 2.6;
+        c.beginPath();
+        c.arc(0, -14, 36, 0, Math.PI * 2);
         c.stroke();
       }
 
@@ -1032,11 +1247,11 @@
         card.className = "bike-card" + (bike.id === state.selectedBikeId ? " selected" : "");
 
         const pCanvas = document.createElement("canvas");
-        pCanvas.width = 78;
-        pCanvas.height = 78;
+        pCanvas.width = 84;
+        pCanvas.height = 84;
         pCanvas.className = "bike-preview";
         const pCtx = pCanvas.getContext("2d");
-        drawRearBike(pCtx, bike, 39, 58, 1.05, false);
+        drawRearBike(pCtx, bike, 42, 61, 1.06, false);
 
         const nameEl = document.createElement("div");
         nameEl.className = "bike-name";
@@ -1075,7 +1290,6 @@
       });
     }
 
-    // Track Geometry Helper (3 lanes: -1, 0, +1; dividers at -0.5, +0.5; edges at -1.5, +1.5)
     function getTrackMetrics(w, h) {
       const horizonY = h * 0.27;
       const bottomY = h * 1.02;
@@ -1085,24 +1299,20 @@
     }
 
     function projectRoad(t, lanePos, w, h) {
-      // t = 0 at horizon, t = 1 at bottom of screen
       const clampedT = Math.max(0, Math.min(1.15, t));
       const persp = Math.pow(clampedT, 1.45);
       const { horizonY, bottomY, topHalfWidth, bottomHalfWidth } = getTrackMetrics(w, h);
       const y = horizonY + (bottomY - horizonY) * persp;
       const halfWidth = topHalfWidth + (bottomHalfWidth - topHalfWidth) * persp;
-      // lanePos in [-1.5 .. +1.5] where -1, 0, +1 are lane centers
       const centerX = w * 0.5 + (lanePos / 1.5) * halfWidth;
-      const scale = 0.28 + persp * 0.92;
+      const scale = 0.28 + persp * 0.94;
       return { x: centerX, y, halfWidth, scale, persp };
     }
 
-    // Game Start & Reset
     function startGame() {
       const bike = getSelectedBike();
       state.mode = "playing";
       state.lane = 0;
-      state.targetLane = 0;
       state.laneVisual = 0;
       state.score = 0;
       state.distance = 0;
@@ -1116,11 +1326,11 @@
       state.obstacles = [];
       state.items = [];
       state.scenery = [];
+      state.popups = [];
       state.powerups = { shield: 0, magnet: 0, nitro: 0 };
       state.pendingScoreSaved = false;
       state.endReason = "";
 
-      // Seed initial roadside scenery
       for (let i = 0; i < 8; i++) {
         spawnScenery(0.12 * i);
       }
@@ -1151,13 +1361,20 @@
       const lane = lanes[Math.floor(Math.random() * lanes.length)];
       const roll = Math.random();
       let kind = "pothole";
-      if (roll > 0.72) kind = "truck";
-      else if (roll > 0.42) kind = "car";
+      let colorVariant = "red";
+      if (roll > 0.72) {
+        kind = "truck";
+        colorVariant = Math.random() < 0.5 ? "yellow" : "red";
+      } else if (roll > 0.36) {
+        kind = "car";
+        colorVariant = Math.random() < 0.5 ? "red" : "yellow";
+      }
 
       state.obstacles.push({
         t: 0.02,
         lane,
-        kind
+        kind,
+        colorVariant
       });
     }
 
@@ -1179,7 +1396,6 @@
       });
     }
 
-    // Pause & Back Flow
     function togglePause() {
       if (state.mode === "playing") {
         state.mode = "paused";
@@ -1204,8 +1420,6 @@
         return;
       }
 
-      // Pause active play while deciding
-      const wasPlaying = state.mode === "playing";
       state.mode = "modal_back";
       pauseModal.classList.remove("active");
       btnPause.textContent = "▶ Resume";
@@ -1216,11 +1430,7 @@
         backModalDist.textContent = String(Math.floor(state.distance));
         backConfirmModal.classList.add("active");
       } else {
-        if (!wasPlaying) {
-          returnToStartMenu();
-        } else {
-          returnToStartMenu();
-        }
+        returnToStartMenu();
       }
     }
 
@@ -1254,24 +1464,30 @@
       submitStatus.style.display = "none";
       submitStatus.className = "status-msg";
       btnSubmitScore.disabled = false;
-      btnSubmitScore.textContent = "Kirim Skor ke Leaderboard";
+      btnSubmitScore.textContent = "KIRIM SKOR KE LEADERBOARD";
 
       const waText = encodeURIComponent(
-        `Halo Honda Trio Motor Tamiang Layang, saya ${savedName || "Rider"} baru saja main Tamiang Layang Dash pakai ${bike.name} (Skor ${finalScore}, Jarak ${finalDist}m). Info promo / kredit motor Honda dong!`
+        `Halo Honda Trio Motor Tamiang Layang, saya ${savedName || "Rider"} baru saja main Swipe Honda-mu pakai ${bike.name} (Skor ${finalScore}, Jarak ${finalDist}m). Info promo / kredit motor Honda dong!`
       );
       waPromoLink.href = `https://wa.me/${DEALER_WA_NUMBER}?text=${waText}`;
 
       scoreModal.classList.add("active");
     }
 
-    // Update Loop
     function updateGame(dt) {
+      // Update popups even briefly after event
+      for (let i = state.popups.length - 1; i >= 0; i--) {
+        const p = state.popups[i];
+        p.life -= dt;
+        p.y -= 34 * dt;
+        if (p.life <= 0) state.popups.splice(i, 1);
+      }
+
       if (state.mode !== "playing") return;
 
       const bike = getSelectedBike();
       swipeHint.style.display = "none";
 
-      // Automatic gentle time/weather cycling every ~22s
       state.autoCycleTimer += dt;
       if (state.autoCycleTimer >= 22) {
         state.autoCycleTimer = 0;
@@ -1284,7 +1500,6 @@
         updateEnvBadge();
       }
 
-      // Power-up countdowns
       if (state.powerups.shield > 0) state.powerups.shield = Math.max(0, state.powerups.shield - dt);
       if (state.powerups.magnet > 0) state.powerups.magnet = Math.max(0, state.powerups.magnet - dt);
       if (state.powerups.nitro > 0) state.powerups.nitro = Math.max(0, state.powerups.nitro - dt);
@@ -1299,11 +1514,9 @@
       state.distance += (state.speed * dt) * 0.045;
       state.score += (state.speed * dt) * 0.09 * (state.powerups.nitro > 0 ? 1.5 : 1.0);
 
-      // Smooth lane interpolation + subtle riding sway
       state.laneVisual += (state.lane - state.laneVisual) * Math.min(1, dt * 16);
       state.wobblePhase += dt * (state.weather === "rain" ? 11 : 7);
 
-      // Fuel drain (ends run when fuel reaches 0)
       const fuelDrainPerSec = (state.powerups.nitro > 0 ? 4.4 : 3.2) * bike.fuelDrainMult;
       state.fuel = Math.max(0, state.fuel - fuelDrainPerSec * dt);
       if (state.fuel <= 0) {
@@ -1312,7 +1525,6 @@
         return;
       }
 
-      // Spawning
       state.spawnObstacleTimer -= dt * nitroMult;
       if (state.spawnObstacleTimer <= 0) {
         spawnObstacle();
@@ -1331,7 +1543,6 @@
         state.spawnSceneryTimer = 0.22;
       }
 
-      // Move & Check Obstacles
       const playerT = 0.84;
       const hitWindow = 0.055;
 
@@ -1343,11 +1554,14 @@
           if (state.powerups.shield > 0) {
             state.powerups.shield = 0;
             state.score += 40;
+            addPopupText("🛡️ SHIELD TERPAKAI (+40)", "#38bdf8", state.laneVisual);
             state.obstacles.splice(i, 1);
             continue;
           }
           const dmg = obs.kind === "pothole" ? 18 : obs.kind === "car" ? 28 : 36;
+          const pctLoss = Math.round((dmg / state.maxHealth) * 100);
           state.health = Math.max(0, state.health - dmg);
+          addPopupText(`-${pctLoss}% HEALTH`, "#f87171", state.laneVisual);
           state.obstacles.splice(i, 1);
           if (state.health <= 0) {
             syncHud();
@@ -1363,7 +1577,6 @@
         }
       }
 
-      // Move & Collect Items (Magnet pulls nearby items toward player's lane)
       for (let i = state.items.length - 1; i >= 0; i--) {
         const item = state.items[i];
         item.t += roadStep * 0.72;
@@ -1383,7 +1596,6 @@
         }
       }
 
-      // Move Scenery
       for (let i = state.scenery.length - 1; i >= 0; i--) {
         const sc = state.scenery[i];
         sc.t += roadStep * 0.72;
@@ -1397,20 +1609,30 @@
 
     function applyItemEffect(kind) {
       if (kind === "fuel") {
+        const before = state.fuel;
         state.fuel = Math.min(100, state.fuel + 30);
+        const gained = Math.round(state.fuel - before);
         state.score += 35;
+        addPopupText(`+${gained}% BENSIN (+35)`, "#facc15", state.laneVisual);
       } else if (kind === "wrench") {
-        state.health = Math.min(state.maxHealth, state.health + Math.round(state.maxHealth * 0.3));
+        const before = state.health;
+        const healAmt = Math.round(state.maxHealth * 0.3);
+        state.health = Math.min(state.maxHealth, state.health + healAmt);
+        const gainedPct = Math.round(((state.health - before) / state.maxHealth) * 100);
         state.score += 45;
+        addPopupText(`+${gainedPct}% HEALTH (+45)`, "#4ade80", state.laneVisual);
       } else if (kind === "shield") {
         state.powerups.shield = 8;
         state.score += 50;
+        addPopupText("🛡️ SHIELD AKTIF (+50)", "#38bdf8", state.laneVisual);
       } else if (kind === "magnet") {
         state.powerups.magnet = 8;
         state.score += 50;
+        addPopupText("🧲 MAGNET AKTIF (+50)", "#c084fc", state.laneVisual);
       } else if (kind === "nitro") {
         state.powerups.nitro = 4.5;
         state.score += 75;
+        addPopupText("⚡ eSP+ NITRO (+75)", "#fb923c", state.laneVisual);
       }
     }
 
@@ -1433,14 +1655,12 @@
       hudPowerups.innerHTML = chips.map((c) => `<span class="powerup-chip">${c}</span>`).join("");
     }
 
-    // Rendering
     function drawScene() {
       const rect = canvas.getBoundingClientRect();
       const w = rect.width;
       const h = rect.height;
       const { horizonY, bottomY, topHalfWidth, bottomHalfWidth } = getTrackMetrics(w, h);
 
-      // Sky gradient by time of day & weather
       const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
       if (state.timeOfDay === "day") {
         skyGrad.addColorStop(0, state.weather === "rain" ? "#334155" : "#0284c7");
@@ -1456,7 +1676,6 @@
       ctx.fillStyle = skyGrad;
       ctx.fillRect(0, 0, w, horizonY + 2);
 
-      // Sun / Moon
       if (state.timeOfDay !== "night") {
         ctx.fillStyle = state.timeOfDay === "sunset" ? "#fed7aa" : "#fef08a";
         ctx.beginPath();
@@ -1469,13 +1688,11 @@
         ctx.fill();
       }
 
-      // Ground / Roadside
       ctx.fillStyle =
         state.timeOfDay === "night" ? "#0b2818" :
         state.timeOfDay === "sunset" ? "#1e3a28" : "#15803d";
       ctx.fillRect(0, horizonY, w, h - horizonY);
 
-      // Asphalt Trapezoid
       ctx.fillStyle =
         state.weather === "rain"
           ? (state.timeOfDay === "night" ? "#0f172a" : "#1e293b")
@@ -1488,7 +1705,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Solid white outer edge lines at -1.5 and +1.5
       [-1.5, 1.5].forEach((edgeLane) => {
         const topPt = projectRoad(0, edgeLane, w, h);
         const botPt = projectRoad(1, edgeLane, w, h);
@@ -1500,7 +1716,6 @@
         ctx.stroke();
       });
 
-      // Dashed white lane dividers at -0.5 and +0.5
       [-0.5, 0.5].forEach((divLane) => {
         const segments = 10;
         for (let s = 0; s < segments; s++) {
@@ -1518,7 +1733,6 @@
         }
       });
 
-      // Collect depth-sorted entities (scenery, obstacles, items)
       const renderables = [];
 
       state.scenery.forEach((sc) => {
@@ -1529,7 +1743,7 @@
 
       state.obstacles.forEach((obs) => {
         const pt = projectRoad(obs.t, obs.lane, w, h);
-        renderables.push({ t: obs.t, draw: () => drawObstacle(obs.kind, pt.x, pt.y, pt.scale) });
+        renderables.push({ t: obs.t, draw: () => drawObstacle(obs, pt.x, pt.y, pt.scale) });
       });
 
       state.items.forEach((item) => {
@@ -1540,13 +1754,39 @@
       renderables.sort((a, b) => a.t - b.t);
       renderables.forEach((r) => r.draw());
 
-      // Draw Player Bike at rear chase position
       const bike = getSelectedBike();
       const playerPt = projectRoad(0.84, state.laneVisual, w, h);
       const swayX = Math.sin(state.wobblePhase) * (state.weather === "rain" ? 2.5 : 1.2);
       drawRearBike(ctx, bike, playerPt.x + swayX, playerPt.y, playerPt.scale * 1.18, true);
 
-      // Night / Rain atmosphere overlay
+      // Draw Floating Feedback Popups (+Bensin / -Health / Power-Up)
+      state.popups.forEach((p) => {
+        const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.font = "900 13px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = "rgba(9, 13, 22, 0.92)";
+        ctx.strokeText(p.text, p.x, p.y);
+        ctx.fillStyle = p.color;
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      });
+
+      if (state.mode === "playing" && (state.powerups.nitro > 0 || state.speed > 360)) {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.22)";
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 6; i++) {
+          const lx = i % 2 === 0 ? 10 + i * 4 : w - 10 - i * 4;
+          const ly = ((state.scrollOffset * 500 + i * 130) % (h - horizonY)) + horizonY;
+          ctx.beginPath();
+          ctx.moveTo(lx, ly);
+          ctx.lineTo(lx, ly + 28);
+          ctx.stroke();
+        }
+      }
+
       if (state.timeOfDay === "night") {
         ctx.fillStyle = "rgba(2, 6, 23, 0.34)";
         ctx.fillRect(0, horizonY, w, h - horizonY);
@@ -1623,40 +1863,140 @@
       ctx.restore();
     }
 
-    function drawObstacle(kind, x, y, scale) {
+    function drawObstacle(obs, x, y, scale) {
       ctx.save();
       ctx.translate(x, y);
       ctx.scale(scale, scale);
 
-      if (kind === "pothole") {
+      if (obs.kind === "pothole") {
         ctx.fillStyle = "#090d16";
         ctx.beginPath();
-        ctx.ellipse(0, 0, 22, 9, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, 0, 26, 11, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.strokeStyle = "#64748b";
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([5, 3]);
         ctx.stroke();
-      } else if (kind === "car") {
-        ctx.fillStyle = "#2563eb";
+        ctx.setLineDash([]);
+      } else if (obs.kind === "car") {
+        const isYellow = obs.colorVariant === "yellow";
+        const mainColor = isYellow ? "#facc15" : "#dc2626";
+        const shadeColor = isYellow ? "#ca8a04" : "#991b1b";
+        const roofColor = isYellow ? "#fef08a" : "#ef4444";
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.48)";
         ctx.beginPath();
-        ctx.roundRect(-22, -32, 44, 32, 7);
+        ctx.ellipse(0, 2, 34, 9, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#bae6fd";
-        ctx.fillRect(-16, -27, 32, 9);
-        ctx.fillStyle = "#ef4444";
-        ctx.fillRect(-17, -7, 8, 4);
-        ctx.fillRect(9, -7, 8, 4);
+
+        ctx.fillStyle = "#090d16";
+        ctx.beginPath();
+        ctx.roundRect(-31, -12, 10, 15, 3);
+        ctx.roundRect(21, -12, 10, 15, 3);
+        ctx.fill();
+
+        ctx.fillStyle = shadeColor;
+        ctx.beginPath();
+        ctx.roundRect(-35, -31, 7, 5, 2);
+        ctx.roundRect(28, -31, 7, 5, 2);
+        ctx.fill();
+
+        ctx.fillStyle = roofColor;
+        ctx.beginPath();
+        ctx.moveTo(-21, -43);
+        ctx.lineTo(21, -43);
+        ctx.lineTo(28, -26);
+        ctx.lineTo(-28, -26);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.moveTo(-18, -40);
+        ctx.lineTo(18, -40);
+        ctx.lineTo(23, -27);
+        ctx.lineTo(-23, -27);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(186, 230, 253, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-11, -38);
+        ctx.lineTo(-5, -29);
+        ctx.stroke();
+
+        const bodyGrad = ctx.createLinearGradient(-32, -26, 32, -4);
+        bodyGrad.addColorStop(0, shadeColor);
+        bodyGrad.addColorStop(0.5, mainColor);
+        bodyGrad.addColorStop(1, shadeColor);
+        ctx.fillStyle = bodyGrad;
+        ctx.beginPath();
+        ctx.roundRect(-32, -26, 64, 21, 6);
+        ctx.fill();
+
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.roundRect(-31, -9, 62, 6, 3);
+        ctx.fill();
+
+        ctx.fillStyle = "#ff1e1e";
+        ctx.beginPath();
+        ctx.roundRect(-29, -23, 13, 6, 2);
+        ctx.roundRect(16, -23, 13, 6, 2);
+        ctx.fill();
+        ctx.fillStyle = "#fecaca";
+        ctx.fillRect(-27, -21.5, 9, 2.5);
+        ctx.fillRect(18, -21.5, 9, 2.5);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.fillRect(-8, -17, 16, 6);
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(-8, -17, 16, 6);
       } else {
-        // Truck
-        ctx.fillStyle = "#f97316";
+        const isYellow = obs.colorVariant === "yellow";
+        const boxColor = isYellow ? "#eab308" : "#dc2626";
+        const boxDark = isYellow ? "#a16207" : "#7f1d1d";
+
+        ctx.fillStyle = "rgba(0, 0, 0, 0.52)";
         ctx.beginPath();
-        ctx.roundRect(-26, -54, 52, 54, 6);
+        ctx.ellipse(0, 2, 38, 10, 0, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = "#e2e8f0";
-        ctx.fillRect(-22, -50, 44, 32);
+
+        ctx.fillStyle = "#090d16";
+        ctx.beginPath();
+        ctx.roundRect(-34, -14, 12, 17, 3);
+        ctx.roundRect(22, -14, 12, 17, 3);
+        ctx.fill();
+
+        ctx.fillStyle = boxColor;
+        ctx.beginPath();
+        ctx.roundRect(-34, -68, 68, 56, 5);
+        ctx.fill();
+        ctx.strokeStyle = boxDark;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.strokeStyle = boxDark;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -68);
+        ctx.lineTo(0, -12);
+        ctx.stroke();
+
+        ctx.fillStyle = "#111827";
+        ctx.fillRect(-30, -22, 60, 7);
+        ctx.fillStyle = "#facc15";
+        for (let sx = -26; sx <= 18; sx += 12) {
+          ctx.fillRect(sx, -21, 6, 5);
+        }
+
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(-32, -11, 64, 6);
         ctx.fillStyle = "#ef4444";
-        ctx.fillRect(-20, -8, 10, 5);
-        ctx.fillRect(10, -8, 10, 5);
+        ctx.fillRect(-29, -10, 11, 4);
+        ctx.fillRect(18, -10, 11, 4);
       }
 
       ctx.restore();
@@ -1664,14 +2004,14 @@
 
     function drawPickupItem(kind, x, y, scale) {
       ctx.save();
-      ctx.translate(x, y - 10);
+      ctx.translate(x, y - 12);
       ctx.scale(scale, scale);
 
       const badgeColor =
-        kind === "fuel" ? "#eab308" :
-        kind === "wrench" ? "#22c55e" :
-        kind === "shield" ? "#38bdf8" :
-        kind === "magnet" ? "#c084fc" : "#ef4444";
+        kind === "fuel" ? "#16a34a" :
+        kind === "wrench" ? "#0284c7" :
+        kind === "shield" ? "#0ea5e9" :
+        kind === "magnet" ? "#9333ea" : "#f97316";
 
       const label =
         kind === "fuel" ? "⛽" :
@@ -1679,13 +2019,16 @@
         kind === "shield" ? "🛡️" :
         kind === "magnet" ? "🧲" : "⚡";
 
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.stroke();
+
       ctx.fillStyle = badgeColor;
       ctx.beginPath();
-      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.arc(0, 0, 14, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 2;
-      ctx.stroke();
 
       ctx.font = "15px sans-serif";
       ctx.textAlign = "center";
@@ -1695,7 +2038,6 @@
       ctx.restore();
     }
 
-    // Pure Left/Right Swipe + Pointer Drag + Optional Keyboard Left/Right
     let pointerStartX = null;
     let pointerSwiped = false;
 
@@ -1740,7 +2082,6 @@
       }
     });
 
-    // Leaderboard Integration (GAS_WEBAPP_URL + Local Fallback)
     function getLocalLeaderboard() {
       try {
         const raw = localStorage.getItem(LOCAL_LB_KEY);
@@ -1871,7 +2212,6 @@
       }
     });
 
-    // Event Listeners for Buttons & Controls
     btnStartGame.addEventListener("click", startGame);
     btnRefreshLb.addEventListener("click", loadLeaderboard);
 
@@ -1912,7 +2252,6 @@
       updateEnvBadge();
     });
 
-    // Main Animation Loop
     let lastTime = performance.now();
     function loop(now) {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
