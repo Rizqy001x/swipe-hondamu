@@ -718,7 +718,7 @@
 
       <div class="section-card">
         <div class="section-title">
-          <span>Pilih 1 dari 7 Motor Honda</span>
+          <span>Pilih 1 dari 9 Motor Honda</span>
           <span class="section-note" id="selectedBikeLabel">Terpilih: Vario 160</span>
         </div>
         <div id="bikeGrid" class="bike-grid"></div>
@@ -921,9 +921,31 @@
         healthMax: 105
       },
       {
+        id: "vario-125",
+        name: "Vario 125",
+        spec: "Urban style matic",
+        bodyColor: "#2563eb",
+        accentColor: "#f8fafc",
+        jacketColor: "#0f172a",
+        speedBonus: 1.05,
+        fuelDrainMult: 0.9,
+        healthMax: 108
+      },
+      {
+        id: "stylo-160",
+        name: "Stylo 160",
+        spec: "VIP Modern Retro",
+        bodyColor: "#e11d48",
+        accentColor: "#fde68a",
+        jacketColor: "#1e1b4b",
+        speedBonus: 1.07,
+        fuelDrainMult: 0.94,
+        healthMax: 112
+      },
+      {
         id: "pcx-160",
         name: "PCX 160",
-        spec: "Tangki Besar",
+        spec: "Matic Berkelas & tangguh",
         bodyColor: "#f8fafc",
         accentColor: "#b45309",
         jacketColor: "#1e293b",
@@ -1167,6 +1189,12 @@
         c.fillStyle = bike.accentColor;
         c.beginPath();
         c.roundRect(-16, -14, 32, 4.5, 2);
+        c.fill();
+      } else if (bike.id === "stylo-160") {
+        // VIP Modern Retro rounded rear trim
+        c.fillStyle = bike.accentColor;
+        c.beginPath();
+        c.roundRect(-15, -13, 30, 3.5, 2);
         c.fill();
       } else if (bike.id === "cbr-150r") {
         c.fillStyle = bike.accentColor;
