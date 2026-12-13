@@ -91,8 +91,8 @@
       background: rgba(15, 23, 42, 0.9);
       color: #ffffff;
       font-weight: 800;
-      font-size: 12px;
-      padding: 6px 10px;
+      font-size: 11.5px;
+      padding: 6px 9px;
       border-radius: 9px;
       cursor: pointer;
       display: inline-flex;
@@ -108,6 +108,11 @@
     .btn-hud.primary {
       background: linear-gradient(135deg, #ef4444, #b91c1c);
       border-color: #fca5a5;
+    }
+
+    .btn-hud.muted {
+      opacity: 0.65;
+      border-color: rgba(248, 113, 113, 0.45);
     }
 
     .hud-stats {
@@ -202,6 +207,10 @@
       background: rgba(2, 132, 199, 0.92);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .powerup-chip.fly {
+      background: rgba(16, 185, 129, 0.92);
     }
 
     /* Overlay Screens */
@@ -649,10 +658,10 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 8;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(250, 204, 21, 0.45);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(250, 204, 21, 0.5);
       color: #facc15;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 6px 14px;
       border-radius: 999px;
@@ -662,14 +671,15 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <div id="appShell" class="app-shell">
     <canvas id="gameCanvas"></canvas>
 
     <!-- Top HUD -->
     <header class="hud-layer">
       <div class="hud-top-row">
         <div class="hud-controls">
-          <button id="btnBack" class="btn-hud" type="button" title="Kembali ke Menu">← Kembali</button>
+          <button id="btnBack" class="btn-hud" type="button" title="Kembali ke Menu">← Menu</button>
+          <button id="btnSound" class="btn-hud" type="button" title="Aktifkan / Matikan SFX">🔊 SFX</button>
           <button id="btnPause" class="btn-hud primary" type="button" title="Jeda / Lanjutkan">⏸ Pause</button>
         </div>
         <div class="hud-stats">
@@ -706,14 +716,14 @@
       </div>
     </header>
 
-    <div id="swipeHint" class="swipe-hint">↔ GESER (SWIPE) KIRI / KANAN UNTUK PINDAH LAJUR</div>
+    <div id="swipeHint" class="swipe-hint">↔ GESER KIRI/KANAN • ⬆️ SWIPE ATAS UNTUK TERBANG</div>
 
     <!-- Start / Lobby Overlay -->
     <section id="startOverlay" class="overlay active">
       <div class="game-hero-header">
         <div class="hero-top-pill">🏁 HONDA TRIO MOTOR TAMIANG LAYANG</div>
         <h1 class="hero-game-title">SWIPE <span>HONDA-MU</span></h1>
-        <div class="hero-tagline">Gaspol di Jalur Tamiang Layang • Hindari Bahaya &amp; Kejar Top 10!</div>
+        <div class="hero-tagline">Gaspol di Jalur Tamiang Layang • Swipe Atas Buat Terbang Lewati Bahaya!</div>
       </div>
 
       <div class="section-card">
@@ -728,12 +738,13 @@
       <div class="section-card">
         <div class="section-title">
           <span>📋 Panduan Main &amp; Daftar Item / Bahaya</span>
-          <span class="section-note">Swipe Kiri / Kanan</span>
+          <span class="section-note">Swipe Kiri/Kanan/Atas</span>
         </div>
         <div class="guide-list">
           <div class="guide-group">
-            <div class="guide-group-title good">✅ Item Survival (Wajib Diambil)</div>
+            <div class="guide-group-title good">✅ Kontrol &amp; Item Survival</div>
             <ul class="guide-items">
+              <li><strong>⬆️ Swipe Atas (Terbang 2,5 dtk):</strong> Terbang melangkahi lubang, mobil, &amp; truk tanpa kena tabrak (cooldown 5 dtk).</li>
               <li><strong>⛽ Jeriken Bensin:</strong> Menambah <strong>+30% Bensin</strong> &amp; <strong>+35 Skor</strong>.</li>
               <li><strong>🔧 Kunci Bengkel:</strong> Memulihkan <strong>+30% Health Motor</strong> &amp; <strong>+45 Skor</strong>.</li>
             </ul>
@@ -749,11 +760,11 @@
           </div>
 
           <div class="guide-group">
-            <div class="guide-group-title danger">🚨 Obstacle / Rintangan (Hindari!)</div>
+            <div class="guide-group-title danger">🚨 Obstacle / Rintangan (Hindari atau Terbangkan!)</div>
             <ul class="guide-items">
-              <li><strong>🕳️ Lubang Jalan:</strong> Mengurangi <strong>-18% Health Motor</strong>.</li>
-              <li><strong>🚗 Mobil Merah / Kuning:</strong> Mengurangi <strong>-28% Health Motor</strong>.</li>
-              <li><strong>🚛 Truk Merah / Kuning:</strong> Mengurangi <strong>-36% Health Motor</strong>.</li>
+              <li><strong>🕳️ Lubang Jalan:</strong> Mengurangi <strong>-18% Health Motor</strong> + getar layar.</li>
+              <li><strong>🚗 Mobil Merah / Kuning:</strong> Mengurangi <strong>-28% Health Motor</strong> + getar layar.</li>
+              <li><strong>🚛 Truk Merah / Kuning:</strong> Mengurangi <strong>-36% Health Motor</strong> + getar layar.</li>
             </ul>
           </div>
         </div>
@@ -812,7 +823,7 @@
       <div class="modal-card">
         <div class="modal-title">⏸ Game Dijeda (Pause)</div>
         <div class="modal-desc">
-          Laju jalan, konsumsi bensin, serta durasi power-up dan cuaca dihentikan sementara.
+          Laju jalan, konsumsi bensin, suara mesin, serta durasi power-up dan cuaca dihentikan sementara.
         </div>
         <div class="modal-actions">
           <button id="btnResumeGame" class="btn-primary-lg" type="button">▶ LANJUTKAN MAIN</button>
@@ -885,6 +896,7 @@
     const DEALER_WA_NUMBER = "6285245563104";
     const LOCAL_NAME_KEY = "swipe_hondamu_last_name";
     const LOCAL_LB_KEY = "swipe_hondamu_local_lb";
+    const LOCAL_MUTE_KEY = "swipe_hondamu_muted";
 
     const BIKES = [
       {
@@ -991,6 +1003,7 @@
     const SCENERY_TYPES = ["palm", "pole", "house", "bush"];
 
     // DOM Elements
+    const appShell = document.getElementById("appShell");
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
 
@@ -1015,6 +1028,7 @@
     const lbBody = document.getElementById("lbBody");
 
     const btnBack = document.getElementById("btnBack");
+    const btnSound = document.getElementById("btnSound");
     const btnPause = document.getElementById("btnPause");
 
     const pauseModal = document.getElementById("pauseModal");
@@ -1040,6 +1054,188 @@
     const btnPlayAgain = document.getElementById("btnPlayAgain");
     const btnBackToStart = document.getElementById("btnBackToStart");
 
+    // =========================================================================
+    // WEB AUDIO SOUND FX ENGINE (Jalan, Motor Sendiri, Power-Up, Tabrakan)
+    // =========================================================================
+    const SFX = {
+      ctx: null,
+      muted: localStorage.getItem(LOCAL_MUTE_KEY) === "1",
+      engineOsc: null,
+      engineSubOsc: null,
+      engineGain: null,
+      roadNoiseSource: null,
+      roadGain: null,
+      roadFilter: null,
+
+      init() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        this.ctx = new AudioCtx();
+
+        // 1. Motor sendiri (sawtooth + sub oscillator)
+        this.engineOsc = this.ctx.createOscillator();
+        this.engineSubOsc = this.ctx.createOscillator();
+        const engineFilter = this.ctx.createBiquadFilter();
+        this.engineGain = this.ctx.createGain();
+
+        this.engineOsc.type = "sawtooth";
+        this.engineOsc.frequency.value = 62;
+        this.engineSubOsc.type = "triangle";
+        this.engineSubOsc.frequency.value = 31;
+
+        engineFilter.type = "lowpass";
+        engineFilter.frequency.value = 240;
+
+        this.engineGain.gain.value = 0.0001;
+
+        this.engineOsc.connect(engineFilter);
+        this.engineSubOsc.connect(engineFilter);
+        engineFilter.connect(this.engineGain);
+        this.engineGain.connect(this.ctx.destination);
+
+        this.engineOsc.start();
+        this.engineSubOsc.start();
+
+        // 2. Bunyi jalan (filtered white/pink-like noise buffer)
+        const bufLen = this.ctx.sampleRate * 2;
+        const noiseBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+        const data = noiseBuf.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.997 * b0 + white * 0.029;
+          b1 = 0.985 * b1 + white * 0.032;
+          b2 = 0.950 * b2 + white * 0.048;
+          data[i] = (b0 + b1 + b2 + white * 0.18) * 0.5;
+        }
+
+        this.roadNoiseSource = this.ctx.createBufferSource();
+        this.roadNoiseSource.buffer = noiseBuf;
+        this.roadNoiseSource.loop = true;
+
+        this.roadFilter = this.ctx.createBiquadFilter();
+        this.roadFilter.type = "bandpass";
+        this.roadFilter.frequency.value = 320;
+        this.roadFilter.Q.value = 0.9;
+
+        this.roadGain = this.ctx.createGain();
+        this.roadGain.gain.value = 0.0001;
+
+        this.roadNoiseSource.connect(this.roadFilter);
+        this.roadFilter.connect(this.roadGain);
+        this.roadGain.connect(this.ctx.destination);
+        this.roadNoiseSource.start();
+      },
+
+      unlock() {
+        this.init();
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume().catch(() => {});
+        }
+      },
+
+      updateContinuous(isPlaying, speed, isFlying, isNitro, isRain) {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        if (this.muted || !isPlaying) {
+          this.engineGain.gain.setTargetAtTime(0.0001, now, 0.06);
+          this.roadGain.gain.setTargetAtTime(0.0001, now, 0.06);
+          return;
+        }
+
+        const rpmRatio = Math.min(2.2, Math.max(0.7, speed / 290));
+        const baseFreq = (isNitro ? 88 : 58) * rpmRatio;
+        this.engineOsc.frequency.setTargetAtTime(baseFreq, now, 0.05);
+        this.engineSubOsc.frequency.setTargetAtTime(baseFreq * 0.5, now, 0.05);
+        this.engineGain.gain.setTargetAtTime(isNitro ? 0.055 : 0.036, now, 0.08);
+
+        // Saat terbang, bunyi gesekan ban di aspal mengecil; saat hujan, frekuensi naik sedikit
+        const roadVol = isFlying ? 0.008 : (isRain ? 0.065 : 0.042);
+        const roadFreq = isRain ? 920 : (280 + rpmRatio * 140);
+        this.roadFilter.frequency.setTargetAtTime(roadFreq, now, 0.08);
+        this.roadGain.gain.setTargetAtTime(roadVol, now, 0.08);
+      },
+
+      // 3. Power-ups & item keambil
+      playPickup(kind) {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "triangle";
+
+        const notes =
+          kind === "nitro" ? [440, 587, 880] :
+          kind === "shield" || kind === "magnet" ? [523, 659, 784] :
+          [587, 784];
+
+        notes.forEach((freq, idx) => {
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+        });
+
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + notes.length * 0.055 + 0.12);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + notes.length * 0.055 + 0.14);
+      },
+
+      // Suara swipe / terbang ke atas
+      playFly() {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(210, now);
+        osc.frequency.exponentialRampToValueAtTime(640, now + 0.22);
+
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.25);
+      },
+
+      // 4. Tabrakan / impact
+      playCrash(heavy = false) {
+        if (this.muted) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(heavy ? 135 : 170, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + (heavy ? 0.34 : 0.22));
+
+        gain.gain.setValueAtTime(heavy ? 0.22 : 0.16, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.36 : 0.24));
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + (heavy ? 0.37 : 0.25));
+      }
+    };
+
+    function syncSoundButton() {
+      btnSound.textContent = SFX.muted ? "🔇 Mute" : "🔊 SFX";
+      btnSound.classList.toggle("muted", SFX.muted);
+    }
+
     // Game State
     const state = {
       mode: "menu",
@@ -1049,6 +1245,11 @@
       autoCycleTimer: 0,
       lane: 0,
       laneVisual: 0,
+      flyTimer: 0,
+      flyCooldown: 0,
+      flyHeightVisual: 0,
+      shakeTimer: 0,
+      shakeIntensity: 0,
       wobblePhase: 0,
       score: 0,
       distance: 0,
@@ -1073,6 +1274,29 @@
       pendingScoreSaved: false,
       endReason: ""
     };
+
+    function triggerScreenShake(duration = 0.26, intensity = 9) {
+      state.shakeTimer = Math.max(state.shakeTimer, duration);
+      state.shakeIntensity = Math.max(state.shakeIntensity, intensity);
+    }
+
+    function triggerFly() {
+      if (state.mode !== "playing") return;
+      if (state.flyTimer > 0) {
+        addPopupText("✈️ SUDAH TERBANG!", "#34d399", state.laneVisual);
+        return;
+      }
+      if (state.flyCooldown > 0) {
+        addPopupText(`⏳ Terbang ${state.flyCooldown.toFixed(1)}s`, "#fbbf24", state.laneVisual);
+        return;
+      }
+      state.flyTimer = 2.5;
+      state.flyCooldown = 5.0;
+      state.score += 20;
+      SFX.playFly();
+      addPopupText("✈️ TERBANG! (+20)", "#34d399", state.laneVisual);
+      syncHud();
+    }
 
     function getSelectedBike() {
       return BIKES.find((b) => b.id === state.selectedBikeId) || BIKES[2];
@@ -1106,22 +1330,25 @@
         text,
         color,
         x: pt.x,
-        y: pt.y - 38,
+        y: pt.y - 38 - state.flyHeightVisual,
         life: 1.05,
         maxLife: 1.05
       });
     }
 
     // Realistic Rear-View Bike & Rider Drawing
-    function drawRearBike(c, bike, cx, cy, scale, isPlayer = false) {
+    function drawRearBike(c, bike, cx, cy, scale, isPlayer = false, flyLift = 0) {
       c.save();
       c.translate(cx, cy);
       c.scale(scale, scale);
 
-      c.fillStyle = "rgba(0, 0, 0, 0.42)";
+      // Ground shadow stays on road surface so altitude is clearly visible when flying
+      c.fillStyle = flyLift > 0 ? "rgba(0, 0, 0, 0.24)" : "rgba(0, 0, 0, 0.42)";
       c.beginPath();
-      c.ellipse(0, 27, 23, 7.5, 0, 0, Math.PI * 2);
+      c.ellipse(0, 27, flyLift > 0 ? 17 : 23, flyLift > 0 ? 5.5 : 7.5, 0, 0, Math.PI * 2);
       c.fill();
+
+      c.translate(0, -flyLift / Math.max(0.4, scale));
 
       c.strokeStyle = "#64748b";
       c.lineWidth = 2.4;
@@ -1191,7 +1418,6 @@
         c.roundRect(-16, -14, 32, 4.5, 2);
         c.fill();
       } else if (bike.id === "stylo-160") {
-        // VIP Modern Retro rounded rear trim
         c.fillStyle = bike.accentColor;
         c.beginPath();
         c.roundRect(-15, -13, 30, 3.5, 2);
@@ -1267,6 +1493,17 @@
         c.stroke();
       }
 
+      if (isPlayer && flyLift > 4) {
+        c.strokeStyle = "rgba(52, 211, 153, 0.85)";
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-22, 24);
+        c.lineTo(-10, 29);
+        c.moveTo(22, 24);
+        c.lineTo(10, 29);
+        c.stroke();
+      }
+
       c.restore();
     }
 
@@ -1282,7 +1519,7 @@
         pCanvas.height = 56;
         pCanvas.className = "bike-preview";
         const pCtx = pCanvas.getContext("2d");
-        drawRearBike(pCtx, bike, 28, 42, 0.72, false);
+        drawRearBike(pCtx, bike, 28, 42, 0.72, false, 0);
 
         const nameEl = document.createElement("div");
         nameEl.className = "bike-name";
@@ -1297,6 +1534,7 @@
         card.appendChild(specEl);
 
         card.addEventListener("click", () => {
+          SFX.unlock();
           state.selectedBikeId = bike.id;
           selectedBikeLabel.textContent = `Terpilih: ${bike.name}`;
           renderBikeCards();
@@ -1341,10 +1579,16 @@
     }
 
     function startGame() {
+      SFX.unlock();
       const bike = getSelectedBike();
       state.mode = "playing";
       state.lane = 0;
       state.laneVisual = 0;
+      state.flyTimer = 0;
+      state.flyCooldown = 0;
+      state.flyHeightVisual = 0;
+      state.shakeTimer = 0;
+      state.shakeIntensity = 0;
       state.score = 0;
       state.distance = 0;
       state.fuel = 100;
@@ -1432,6 +1676,7 @@
         state.mode = "paused";
         pauseModal.classList.add("active");
         btnPause.textContent = "▶ Resume";
+        SFX.updateContinuous(false, 0, false, false, false);
       } else if (state.mode === "paused") {
         resumeGame();
       }
@@ -1439,6 +1684,7 @@
 
     function resumeGame() {
       if (state.mode !== "paused") return;
+      SFX.unlock();
       state.mode = "playing";
       pauseModal.classList.remove("active");
       btnPause.textContent = "⏸ Pause";
@@ -1454,6 +1700,7 @@
       state.mode = "modal_back";
       pauseModal.classList.remove("active");
       btnPause.textContent = "▶ Resume";
+      SFX.updateContinuous(false, 0, false, false, false);
 
       const currentScore = Math.floor(state.score);
       if (currentScore >= 500) {
@@ -1467,6 +1714,9 @@
 
     function returnToStartMenu() {
       state.mode = "menu";
+      state.shakeTimer = 0;
+      appShell.style.transform = "";
+      SFX.updateContinuous(false, 0, false, false, false);
       pauseModal.classList.remove("active");
       backConfirmModal.classList.remove("active");
       scoreModal.classList.remove("active");
@@ -1478,6 +1728,9 @@
     function finishRunAndOpenScoreModal(reasonText) {
       state.mode = "ended";
       state.endReason = reasonText;
+      state.shakeTimer = 0;
+      appShell.style.transform = "";
+      SFX.updateContinuous(false, 0, false, false, false);
       pauseModal.classList.remove("active");
       backConfirmModal.classList.remove("active");
       swipeHint.style.display = "none";
@@ -1513,7 +1766,22 @@
         if (p.life <= 0) state.popups.splice(i, 1);
       }
 
-      if (state.mode !== "playing") return;
+      if (state.shakeTimer > 0) {
+        state.shakeTimer = Math.max(0, state.shakeTimer - dt);
+        const mag = state.shakeIntensity * (state.shakeTimer / 0.26);
+        const dx = (Math.random() * 2 - 1) * mag;
+        const dy = (Math.random() * 2 - 1) * mag;
+        appShell.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+        if (state.shakeTimer === 0) {
+          state.shakeIntensity = 0;
+          appShell.style.transform = "";
+        }
+      }
+
+      if (state.mode !== "playing") {
+        SFX.updateContinuous(false, 0, false, false, false);
+        return;
+      }
 
       const bike = getSelectedBike();
       swipeHint.style.display = "none";
@@ -1530,6 +1798,11 @@
         updateEnvBadge();
       }
 
+      if (state.flyTimer > 0) state.flyTimer = Math.max(0, state.flyTimer - dt);
+      if (state.flyCooldown > 0) state.flyCooldown = Math.max(0, state.flyCooldown - dt);
+      const targetFlyHeight = state.flyTimer > 0 ? 44 : 0;
+      state.flyHeightVisual += (targetFlyHeight - state.flyHeightVisual) * Math.min(1, dt * 12);
+
       if (state.powerups.shield > 0) state.powerups.shield = Math.max(0, state.powerups.shield - dt);
       if (state.powerups.magnet > 0) state.powerups.magnet = Math.max(0, state.powerups.magnet - dt);
       if (state.powerups.nitro > 0) state.powerups.nitro = Math.max(0, state.powerups.nitro - dt);
@@ -1538,6 +1811,14 @@
       const rainSlow = state.weather === "rain" ? 0.94 : 1.0;
       const progressiveSpeed = (275 + Math.min(220, state.distance * 0.14)) * bike.speedBonus * nitroMult * rainSlow;
       state.speed = progressiveSpeed;
+
+      SFX.updateContinuous(
+        true,
+        state.speed,
+        state.flyTimer > 0,
+        state.powerups.nitro > 0,
+        state.weather === "rain"
+      );
 
       const roadStep = (state.speed * dt) / 420;
       state.scrollOffset = (state.scrollOffset + roadStep * 2.2) % 1;
@@ -1575,15 +1856,18 @@
 
       const playerT = 0.84;
       const hitWindow = 0.055;
+      const isFlyingOver = state.flyTimer > 0;
 
       for (let i = state.obstacles.length - 1; i >= 0; i--) {
         const obs = state.obstacles[i];
         obs.t += roadStep * 0.72;
 
-        if (Math.abs(obs.t - playerT) < hitWindow && obs.lane === state.lane) {
+        if (!isFlyingOver && Math.abs(obs.t - playerT) < hitWindow && obs.lane === state.lane) {
           if (state.powerups.shield > 0) {
             state.powerups.shield = 0;
             state.score += 40;
+            SFX.playCrash(false);
+            triggerScreenShake(0.22, 7);
             addPopupText("🛡️ SHIELD TERPAKAI (+40)", "#38bdf8", state.laneVisual);
             state.obstacles.splice(i, 1);
             continue;
@@ -1591,6 +1875,8 @@
           const dmg = obs.kind === "pothole" ? 18 : obs.kind === "car" ? 28 : 36;
           const pctLoss = Math.round((dmg / state.maxHealth) * 100);
           state.health = Math.max(0, state.health - dmg);
+          SFX.playCrash(obs.kind !== "pothole");
+          triggerScreenShake(obs.kind === "truck" ? 0.34 : 0.25, obs.kind === "truck" ? 12 : 8.5);
           addPopupText(`-${pctLoss}% HEALTH`, "#f87171", state.laneVisual);
           state.obstacles.splice(i, 1);
           if (state.health <= 0) {
@@ -1638,6 +1924,7 @@
     }
 
     function applyItemEffect(kind) {
+      SFX.playPickup(kind);
       if (kind === "fuel") {
         const before = state.fuel;
         state.fuel = Math.min(100, state.fuel + 30);
@@ -1679,10 +1966,12 @@
       hudHealthBar.style.width = `${healthPct}%`;
 
       const chips = [];
-      if (state.powerups.shield > 0) chips.push(`🛡️ Shield ${state.powerups.shield.toFixed(1)}s`);
-      if (state.powerups.magnet > 0) chips.push(`🧲 Magnet ${state.powerups.magnet.toFixed(1)}s`);
-      if (state.powerups.nitro > 0) chips.push(`⚡ eSP+ Nitro ${state.powerups.nitro.toFixed(1)}s`);
-      hudPowerups.innerHTML = chips.map((c) => `<span class="powerup-chip">${c}</span>`).join("");
+      if (state.flyTimer > 0) chips.push(`<span class="powerup-chip fly">✈️ Terbang ${state.flyTimer.toFixed(1)}s</span>`);
+      else if (state.flyCooldown > 0) chips.push(`<span class="powerup-chip">⏳ Terbang ${state.flyCooldown.toFixed(1)}s</span>`);
+      if (state.powerups.shield > 0) chips.push(`<span class="powerup-chip">🛡️ Shield ${state.powerups.shield.toFixed(1)}s</span>`);
+      if (state.powerups.magnet > 0) chips.push(`<span class="powerup-chip">🧲 Magnet ${state.powerups.magnet.toFixed(1)}s</span>`);
+      if (state.powerups.nitro > 0) chips.push(`<span class="powerup-chip">⚡ eSP+ Nitro ${state.powerups.nitro.toFixed(1)}s</span>`);
+      hudPowerups.innerHTML = chips.join("");
     }
 
     function drawScene() {
@@ -1787,7 +2076,7 @@
       const bike = getSelectedBike();
       const playerPt = projectRoad(0.84, state.laneVisual, w, h);
       const swayX = Math.sin(state.wobblePhase) * (state.weather === "rain" ? 2.5 : 1.2);
-      drawRearBike(ctx, bike, playerPt.x + swayX, playerPt.y, playerPt.scale * 1.18, true);
+      drawRearBike(ctx, bike, playerPt.x + swayX, playerPt.y, playerPt.scale * 1.18, true, state.flyHeightVisual);
 
       state.popups.forEach((p) => {
         const alpha = Math.max(0, Math.min(1, p.life / p.maxLife));
@@ -2067,34 +2356,45 @@
       ctx.restore();
     }
 
+    // Gesture Controls: Swipe Left/Right + Swipe Up to Fly
     let pointerStartX = null;
-    let pointerSwiped = false;
+    let pointerStartY = null;
+    let pointerActionDone = false;
 
     canvas.addEventListener("pointerdown", (e) => {
       if (state.mode !== "playing") return;
+      SFX.unlock();
       pointerStartX = e.clientX;
-      pointerSwiped = false;
+      pointerStartY = e.clientY;
+      pointerActionDone = false;
     });
 
     canvas.addEventListener("pointermove", (e) => {
-      if (state.mode !== "playing" || pointerStartX === null || pointerSwiped) return;
+      if (state.mode !== "playing" || pointerStartX === null || pointerActionDone) return;
       const dx = e.clientX - pointerStartX;
+      const dy = e.clientY - pointerStartY;
       const threshold = 28;
-      if (Math.abs(dx) >= threshold) {
+
+      if (dy <= -threshold && Math.abs(dy) > Math.abs(dx)) {
+        triggerFly();
+        pointerActionDone = true;
+      } else if (Math.abs(dx) >= threshold) {
         const dir = dx > 0 ? 1 : -1;
         state.lane = Math.max(-1, Math.min(1, state.lane + dir));
-        pointerSwiped = true;
+        pointerActionDone = true;
       }
     });
 
     canvas.addEventListener("pointerup", () => {
       pointerStartX = null;
-      pointerSwiped = false;
+      pointerStartY = null;
+      pointerActionDone = false;
     });
 
     canvas.addEventListener("pointercancel", () => {
       pointerStartX = null;
-      pointerSwiped = false;
+      pointerStartY = null;
+      pointerActionDone = false;
     });
 
     window.addEventListener("keydown", (e) => {
@@ -2103,6 +2403,9 @@
           state.lane = Math.max(-1, state.lane - 1);
         } else if (e.key === "ArrowRight") {
           state.lane = Math.min(1, state.lane + 1);
+        } else if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.key === " ") {
+          e.preventDefault();
+          triggerFly();
         } else if (e.key === "Escape" || e.key === "p" || e.key === "P") {
           togglePause();
         }
@@ -2241,6 +2544,18 @@
       }
     });
 
+    btnSound.addEventListener("click", () => {
+      SFX.muted = !SFX.muted;
+      localStorage.setItem(LOCAL_MUTE_KEY, SFX.muted ? "1" : "0");
+      syncSoundButton();
+      if (!SFX.muted) {
+        SFX.unlock();
+        SFX.playPickup("fuel");
+      } else {
+        SFX.updateContinuous(false, 0, false, false, false);
+      }
+    });
+
     btnStartGame.addEventListener("click", startGame);
     btnRefreshLb.addEventListener("click", loadLeaderboard);
 
@@ -2293,6 +2608,7 @@
 
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
+    syncSoundButton();
     renderBikeCards();
     updateEnvBadge();
     loadLeaderboard();
