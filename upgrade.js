@@ -789,24 +789,75 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   else _bikeOld(c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt);
 };
 /* =====================================================================
-   UPGRADE SWIPE HONDA-MU TAHAP 3 (7 PERMINTAAN UTAMA)
+   UPGRADE SWIPE HONDA-MU TAHAP 3 (REVISI TAMPILAN & KONTRAST)
    ===================================================================== */
 (function () {
-  // 1 & 7: Background putih thumbnail motor + Header gambar murni ./assets/header.jpeg
   const styleV3 = document.createElement("style");
   styleV3.textContent = `
+    /* Hapus background putih pada semua thumbnail & gambar aset motor */
+    .bike-preview,
+    .bike-thumb,
+    .bike-card img,
+    #gameOverCanvas {
+      background: transparent !important;
+      background-color: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+
     .bike-preview,
     .bike-thumb {
       width: 100%;
-      height: 62px;
-      padding: 4px;
-      border-radius: 8px;
-      background: #ffffff !important;
-      border: 1px solid rgba(15, 23, 42, 0.14);
+      height: 64px;
+      padding: 2px;
       object-fit: contain !important;
       margin: 0 auto 6px;
     }
 
+    /* Background di balik teks nama motor khusus di menu home */
+    .bike-card .bike-name,
+    .bike-card [class*="name"],
+    .bike-card strong {
+      display: inline-block;
+      background: rgba(15, 23, 42, 0.88);
+      color: #f8fafc;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 2px auto 4px;
+    }
+
+    /* Khusus di home: motor yang dipilih box-nya merah, teksnya putih */
+    .bike-card.active,
+    .bike-card.selected,
+    .bike-card[aria-pressed="true"],
+    .bike-card[data-selected="true"] {
+      background: linear-gradient(145deg, #ef4444, #b91c1c) !important;
+      border-color: #fecaca !important;
+      color: #ffffff !important;
+    }
+
+    .bike-card.active *,
+    .bike-card.selected *,
+    .bike-card[aria-pressed="true"] *,
+    .bike-card[data-selected="true"] * {
+      color: #ffffff !important;
+    }
+
+    .bike-card.active .bike-name,
+    .bike-card.selected .bike-name,
+    .bike-card[aria-pressed="true"] .bike-name,
+    .bike-card[data-selected="true"] .bike-name,
+    .bike-card.active [class*="name"],
+    .bike-card.selected [class*="name"] {
+      background: rgba(127, 29, 29, 0.78) !important;
+      border-color: rgba(255, 255, 255, 0.35) !important;
+      color: #ffffff !important;
+    }
+
+    /* Header home pakai ./assets/header.jpeg bersih tanpa overlay */
     .brand-header {
       padding: 0 !important;
       background: #0f172a !important;
@@ -876,6 +927,44 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   `;
   document.head.appendChild(styleV3);
 
+  // Sinkronkan class/atribut kartu terpilih saat klik di menu home
+  function syncSelectedBikeCardUI() {
+    const cards = document.querySelectorAll(".bike-card");
+    if (!cards.length) return;
+    const selectedId =
+      typeof state !== "undefined" && state.selectedBikeId
+        ? state.selectedBikeId
+        : null;
+
+    cards.forEach((card, idx) => {
+      const cardBikeId =
+        card.dataset.bikeId ||
+        card.dataset.id ||
+        (typeof BIKES !== "undefined" && BIKES[idx] ? BIKES[idx].id : null);
+      const isActive =
+        card.classList.contains("active") ||
+        card.classList.contains("selected") ||
+        (selectedId && cardBikeId === selectedId);
+      card.classList.toggle("is-selected-bike", Boolean(isActive));
+      if (isActive) {
+        card.style.background = "linear-gradient(145deg, #ef4444, #b91c1c)";
+        card.style.borderColor = "#fecaca";
+        card.style.color = "#ffffff";
+      } else {
+        card.style.background = "";
+        card.style.borderColor = "";
+        card.style.color = "";
+      }
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".bike-card")) {
+      setTimeout(syncSelectedBikeCardUI, 0);
+    }
+  });
+  setTimeout(syncSelectedBikeCardUI, 150);
+
   const brandHeader = document.querySelector(".brand-header");
   if (brandHeader && !brandHeader.querySelector(".home-header-img")) {
     const hdrImg = document.createElement("img");
@@ -885,7 +974,7 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     brandHeader.appendChild(hdrImg);
   }
 
-  // 5: Ringkas modal Health habis + tombol merah besar + sisa nyawa di sebelahnya
+  // Modal Health habis ringkas + tombol merah besar + sisa nyawa di sebelahnya
   const rescueCard = document.querySelector("#rescuePromptModal .modal-card");
   if (rescueCard) {
     const descEl = document.getElementById("rescuePromptDesc");
@@ -937,7 +1026,7 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     }
   };
 
-  // 2: Ganti visual Game Over agar memakai aset motor pilihan pemain + asap
+  // Visual Game Over: aset motor transparan tanpa kotak putih + efek asap
   drawGameOverScene = function () {
     const c = gameOverCtx;
     const w = gameOverCanvas.width;
@@ -947,28 +1036,22 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     const sprite = loadedSprites.bikes[bike.id];
 
     c.clearRect(0, 0, w, h);
-    c.fillStyle = "#0f172a";
-    c.fillRect(0, 0, w, h);
 
     c.fillStyle = "#1e293b";
-    c.fillRect(0, h - 24, w, 24);
+    c.fillRect(0, h - 22, w, 22);
     c.fillStyle = "#64748b";
-    c.fillRect(0, h - 25, w, 2);
+    c.fillRect(0, h - 23, w, 2);
 
     c.save();
     c.translate(w * 0.5, h - 20);
-    c.rotate(-0.12);
+    c.rotate(-0.08);
 
     if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-      c.fillStyle = "#ffffff";
-      c.beginPath();
-      c.roundRect(-48, -74, 96, 62, 10);
-      c.fill();
-      c.drawImage(sprite, -42, -69, 84, 52);
+      c.drawImage(sprite, -46, -68, 92, 54);
     } else if (typeof upBike === "function") {
-      upBike(bike, 0, 12, 0.85, 0, -0.1);
+      upBike(bike, 0, 12, 0.85, 0, -0.08);
     } else {
-      drawRearBike(c, bike, 0, 6, 1.15, false, 0, -0.1);
+      drawRearBike(c, bike, 0, 6, 1.15, false, 0, -0.08);
     }
     c.restore();
 
@@ -984,13 +1067,11 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     }
   };
 
-  // 3, 4 & 6: Level kecepatan + kepadatan obstacle 0-2000 Km vs >=2001 Km + power-up bintang nyawa langka
+  // Level kecepatan & kepadatan obstacle 0-2000 Km vs >=2001 Km + bintang nyawa langka
   function getSpeedLevelFactor(dist) {
     if (dist <= 2000) {
-      // Level rendah (0 - 2000 Km), naik halus
       return 0.72 + (Math.max(0, dist) / 2000) * 0.14;
     }
-    // Level medium (2001 Km ke atas), naik bertahap
     const extra = Math.min(1, (dist - 2000) / 4000);
     return 0.96 + extra * 0.24;
   }
@@ -1010,7 +1091,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       });
 
     if (dist <= 2000) {
-      // 0-2000 Km: rintangan ringan & jarang padat
       if (r > 0.93) {
         const g = ++UP.gid;
         [-1, 0, 1].forEach((l) =>
@@ -1022,7 +1102,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       else if (r > 0.28) add("truck", null, "yellow");
       else add("pothole");
     } else {
-      // 2001 Km ke atas: mulai lebih ramai tetapi tetap terkendali
       if (r > 0.87) {
         const g = ++UP.gid;
         [-1, 0, 1].forEach((l) =>
@@ -1044,7 +1123,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     const roll = Math.random();
     let kind = "fuel";
 
-    // Bintang menyala nyawa pemain/motor: jarang ditemui (~7%)
     if (roll < 0.07) kind = "star_life";
     else if (roll < 0.30) kind = "fuel";
     else if (roll < 0.50) kind = "wrench";
@@ -1131,7 +1209,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     const leveledSpeed = 285 * levelFactor * bike.speedBonus * accelMult * nitroMult * rainSlow;
     state.speed = leveledSpeed;
 
-    // Koreksi jarak/scroll agar sesuai kecepatan berlevel
     const deltaSpeed = state.speed - prevSpeed;
     if (Math.abs(deltaSpeed) > 0.1) {
       const extraStep = (deltaSpeed * dt) / 420;
@@ -1144,7 +1221,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
         (state.powerups.accel > 0 ? 2.0 : state.powerups.nitro > 0 ? 1.5 : 1.0);
     }
 
-    // Atur jarak antar rintangan sesuai level jarak
     if (state.distance <= 2000 && state.spawnObstacleTimer < 0.95) {
       state.spawnObstacleTimer = Math.max(state.spawnObstacleTimer, 1.15);
     }
