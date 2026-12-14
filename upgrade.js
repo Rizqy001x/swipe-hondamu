@@ -788,3 +788,365 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   if (c === ctx && isPlayer) upBike(bike, cx, cy, scale, flyLift || 0, brokenTilt || 0);
   else _bikeOld(c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt);
 };
+/* =====================================================================
+   UPGRADE SWIPE HONDA-MU TAHAP 3 (7 PERMINTAAN UTAMA)
+   ===================================================================== */
+(function () {
+  // 1 & 7: Background putih thumbnail motor + Header gambar murni ./assets/header.jpeg
+  const styleV3 = document.createElement("style");
+  styleV3.textContent = `
+    .bike-preview,
+    .bike-thumb {
+      width: 100%;
+      height: 62px;
+      padding: 4px;
+      border-radius: 8px;
+      background: #ffffff !important;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      object-fit: contain !important;
+      margin: 0 auto 6px;
+    }
+
+    .brand-header {
+      padding: 0 !important;
+      background: #0f172a !important;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+      min-height: 112px;
+    }
+
+    .brand-header > *:not(.home-header-img) {
+      display: none !important;
+    }
+
+    .home-header-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 190px;
+      object-fit: cover;
+    }
+
+    .care-prompt-row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-honda-care-big {
+      flex: 1.45;
+      border: 2px solid #fecdd3;
+      border-radius: 14px;
+      padding: 14px 12px;
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.45);
+      cursor: pointer;
+    }
+
+    .care-lives-box {
+      flex: 0.85;
+      border-radius: 14px;
+      padding: 10px;
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .care-lives-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 800;
+    }
+
+    .care-lives-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: #4ade80;
+      margin-top: 2px;
+    }
+  `;
+  document.head.appendChild(styleV3);
+
+  const brandHeader = document.querySelector(".brand-header");
+  if (brandHeader && !brandHeader.querySelector(".home-header-img")) {
+    const hdrImg = document.createElement("img");
+    hdrImg.className = "home-header-img";
+    hdrImg.src = "./assets/header.jpeg";
+    hdrImg.alt = "Swipe Honda-mu";
+    brandHeader.appendChild(hdrImg);
+  }
+
+  // 5: Ringkas modal Health habis + tombol merah besar + sisa nyawa di sebelahnya
+  const rescueCard = document.querySelector("#rescuePromptModal .modal-card");
+  if (rescueCard) {
+    const descEl = document.getElementById("rescuePromptDesc");
+    if (descEl) {
+      descEl.textContent = "Pilih tindakan cepat sebelum melanjutkan perjalanan.";
+    }
+    const actionsEl = rescueCard.querySelector(".modal-actions");
+    const callBtn = document.getElementById("btnCallHondaCare");
+    const declineBtn = document.getElementById("btnDeclineHondaCare");
+    if (actionsEl && callBtn && declineBtn && !rescueCard.querySelector(".care-prompt-row")) {
+      const remCount = Math.max(0, MAX_HONDA_CARE_USES - state.rescueUsedCount);
+      const row = document.createElement("div");
+      row.className = "care-prompt-row";
+
+      callBtn.className = "btn-honda-care-big";
+      callBtn.textContent = "🚨 Panggil Honda Care";
+
+      const livesBox = document.createElement("div");
+      livesBox.className = "care-lives-box";
+      livesBox.innerHTML = `
+        <span class="care-lives-label">Sisa Nyawa</span>
+        <span id="upCareLivesVal" class="care-lives-val">${remCount}/${MAX_HONDA_CARE_USES}</span>
+      `;
+
+      row.appendChild(callBtn);
+      row.appendChild(livesBox);
+      actionsEl.innerHTML = "";
+      actionsEl.appendChild(row);
+      actionsEl.appendChild(declineBtn);
+    }
+  }
+
+  const origProceedAfterSmoke = proceedAfterSmokeFailure;
+  proceedAfterSmokeFailure = function () {
+    const remaining = MAX_HONDA_CARE_USES - state.rescueUsedCount;
+    if (remaining > 0) {
+      state.mode = "rescue_prompt";
+      const titleEl = document.getElementById("rescuePromptTitle");
+      const livesValEl = document.getElementById("upCareLivesVal");
+      const remTextEl = document.getElementById("rescueRemainingText");
+      if (titleEl) {
+        titleEl.textContent = "Sepeda Motor kamu rusak? Mau minta bantu Honda Care?";
+      }
+      if (livesValEl) livesValEl.textContent = `${remaining}/${MAX_HONDA_CARE_USES}`;
+      if (remTextEl) remTextEl.textContent = `${remaining}/${MAX_HONDA_CARE_USES}`;
+      rescuePromptModal.classList.add("active");
+    } else {
+      finishRunAndOpenScoreModal("Sepeda Motor kamu rusak!");
+    }
+  };
+
+  // 2: Ganti visual Game Over agar memakai aset motor pilihan pemain + asap
+  drawGameOverScene = function () {
+    const c = gameOverCtx;
+    const w = gameOverCanvas.width;
+    const h = gameOverCanvas.height;
+    const bike = getSelectedBike();
+    const t = performance.now() * 0.004;
+    const sprite = loadedSprites.bikes[bike.id];
+
+    c.clearRect(0, 0, w, h);
+    c.fillStyle = "#0f172a";
+    c.fillRect(0, 0, w, h);
+
+    c.fillStyle = "#1e293b";
+    c.fillRect(0, h - 24, w, 24);
+    c.fillStyle = "#64748b";
+    c.fillRect(0, h - 25, w, 2);
+
+    c.save();
+    c.translate(w * 0.5, h - 20);
+    c.rotate(-0.12);
+
+    if (sprite && sprite.complete && sprite.naturalWidth > 0) {
+      c.fillStyle = "#ffffff";
+      c.beginPath();
+      c.roundRect(-48, -74, 96, 62, 10);
+      c.fill();
+      c.drawImage(sprite, -42, -69, 84, 52);
+    } else if (typeof upBike === "function") {
+      upBike(bike, 0, 12, 0.85, 0, -0.1);
+    } else {
+      drawRearBike(c, bike, 0, 6, 1.15, false, 0, -0.1);
+    }
+    c.restore();
+
+    for (let i = 0; i < 8; i++) {
+      const phase = (t + i * 0.28) % 1.8;
+      const sx = w * 0.5 + (i % 2 === 0 ? -18 : 18) + Math.sin(t * 2.2 + i) * 10;
+      const sy = h - 52 - phase * 26;
+      const sr = 7 + phase * 8;
+      c.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.65 - phase * 0.35)})`;
+      c.beginPath();
+      c.arc(sx, sy, sr, 0, Math.PI * 2);
+      c.fill();
+    }
+  };
+
+  // 3, 4 & 6: Level kecepatan + kepadatan obstacle 0-2000 Km vs >=2001 Km + power-up bintang nyawa langka
+  function getSpeedLevelFactor(dist) {
+    if (dist <= 2000) {
+      // Level rendah (0 - 2000 Km), naik halus
+      return 0.72 + (Math.max(0, dist) / 2000) * 0.14;
+    }
+    // Level medium (2001 Km ke atas), naik bertahap
+    const extra = Math.min(1, (dist - 2000) / 4000);
+    return 0.96 + extra * 0.24;
+  }
+
+  spawnObstacle = function () {
+    const lane = [-1, 0, 1][Math.floor(Math.random() * 3)];
+    const r = Math.random();
+    const dist = state.distance;
+    const add = (kind, sub, cv) =>
+      state.obstacles.push({
+        t: 0.02,
+        lane,
+        kind,
+        sub,
+        colorVariant: cv || "red",
+        v: Math.floor(Math.random() * 3)
+      });
+
+    if (dist <= 2000) {
+      // 0-2000 Km: rintangan ringan & jarang padat
+      if (r > 0.93) {
+        const g = ++UP.gid;
+        [-1, 0, 1].forEach((l) =>
+          state.obstacles.push({ t: 0.02, lane: l, kind: "gap", colorVariant: "red", grp: g })
+        );
+      } else if (r > 0.78) add("ramp");
+      else if (r > 0.62) add("pothole", "cone");
+      else if (r > 0.44) add("car", null, Math.random() < 0.5 ? "red" : "yellow");
+      else if (r > 0.28) add("truck", null, "yellow");
+      else add("pothole");
+    } else {
+      // 2001 Km ke atas: mulai lebih ramai tetapi tetap terkendali
+      if (r > 0.87) {
+        const g = ++UP.gid;
+        [-1, 0, 1].forEach((l) =>
+          state.obstacles.push({ t: 0.02, lane: l, kind: "gap", colorVariant: "red", grp: g })
+        );
+      } else if (r > 0.75) add("ramp");
+      else if (r > 0.58) add("truck", null, Math.random() < 0.5 ? "yellow" : "red");
+      else if (r > 0.45) add("car", "angkot");
+      else if (r > 0.34) add("truck", "barrier");
+      else if (r > 0.20) add("pothole", "cone");
+      else if (r > 0.09) add("car", null, Math.random() < 0.5 ? "red" : "yellow");
+      else add("pothole");
+    }
+  };
+
+  spawnItem = function () {
+    const lanes = [-1, 0, 1];
+    const lane = lanes[Math.floor(Math.random() * lanes.length)];
+    const roll = Math.random();
+    let kind = "fuel";
+
+    // Bintang menyala nyawa pemain/motor: jarang ditemui (~7%)
+    if (roll < 0.07) kind = "star_life";
+    else if (roll < 0.30) kind = "fuel";
+    else if (roll < 0.50) kind = "wrench";
+    else if (roll < 0.70) kind = "accel";
+    else if (roll < 0.82) kind = "shield";
+    else if (roll < 0.91) kind = "magnet";
+    else kind = "nitro";
+
+    state.items.push({ t: 0.02, lane, kind });
+  };
+
+  const origDrawPickup = drawPickupItem;
+  drawPickupItem = function (kind, x, y, scale, laneW) {
+    if (kind !== "star_life") {
+      return origDrawPickup(kind, x, y, scale, laneW);
+    }
+    const u = (laneW || 90) / 100;
+    const now = performance.now();
+    const pulse = 0.85 + 0.25 * Math.sin(now * 0.012);
+    const bob = Math.sin(now * 0.006 + x) * 4;
+
+    ctx.save();
+    ctx.translate(x, y - 22 + bob);
+    ctx.scale(u * pulse, u * pulse);
+
+    if (typeof u_glow === "function") {
+      u_glow(0, 0, 38, "rgba(253, 224, 71, 0.75)");
+    }
+
+    ctx.fillStyle = "#facc15";
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const r = i % 2 === 0 ? 18 : 8;
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const px = Math.cos(a) * r;
+      const py = Math.sin(a) * r;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#b91c1c";
+    ctx.font = "900 10px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("♥", 0, 1);
+    ctx.restore();
+  };
+
+  const origApplyItem = applyItemEffect;
+  applyItemEffect = function (kind) {
+    if (kind === "star_life") {
+      SFX.playPickup("shield");
+      if (state.rescueUsedCount > 0) {
+        state.rescueUsedCount -= 1;
+      }
+      const heal = Math.round(state.maxHealth * 0.4);
+      state.health = Math.min(state.maxHealth, state.health + heal);
+      state.fuel = Math.min(100, state.fuel + 20);
+      state.score += 100;
+      addPopupText("⭐ BINTANG NYAWA! (+100)", "#fde047", state.laneVisual);
+      syncHud();
+      return;
+    }
+    origApplyItem(kind);
+  };
+
+  const origUpdateGame = updateGame;
+  updateGame = function (dt) {
+    origUpdateGame(dt);
+    if (state.mode !== "playing") return;
+
+    const bike = getSelectedBike();
+    const accelMult = state.powerups.accel > 0 ? 2.0 : 1.0;
+    const nitroMult = state.powerups.nitro > 0 ? 1.35 : 1.0;
+    const rainSlow = state.weather === "rain" ? 0.94 : 1.0;
+    const levelFactor = getSpeedLevelFactor(state.distance);
+
+    const prevSpeed = state.speed;
+    const leveledSpeed = 285 * levelFactor * bike.speedBonus * accelMult * nitroMult * rainSlow;
+    state.speed = leveledSpeed;
+
+    // Koreksi jarak/scroll agar sesuai kecepatan berlevel
+    const deltaSpeed = state.speed - prevSpeed;
+    if (Math.abs(deltaSpeed) > 0.1) {
+      const extraStep = (deltaSpeed * dt) / 420;
+      state.scrollOffset = (state.scrollOffset + extraStep * 2.2) % 1;
+      state.distance += deltaSpeed * dt * 0.045;
+      state.score +=
+        deltaSpeed *
+        dt *
+        0.09 *
+        (state.powerups.accel > 0 ? 2.0 : state.powerups.nitro > 0 ? 1.5 : 1.0);
+    }
+
+    // Atur jarak antar rintangan sesuai level jarak
+    if (state.distance <= 2000 && state.spawnObstacleTimer < 0.95) {
+      state.spawnObstacleTimer = Math.max(state.spawnObstacleTimer, 1.15);
+    }
+  };
+})();
