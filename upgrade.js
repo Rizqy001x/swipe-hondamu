@@ -789,12 +789,11 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   else _bikeOld(c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt);
 };
 /* =====================================================================
-   UPGRADE SWIPE HONDA-MU TAHAP 3 (FIX OBSTACLE & LEVEL PER 1.000 KM)
+   UPGRADE SWIPE HONDA-MU TAHAP 3 (GAME OVER GLOW, SAD MUSIC, ASPECT LOCK & CRYING RIDER)
    ===================================================================== */
 (function () {
   const styleV3 = document.createElement("style");
   styleV3.textContent = `
-    /* Hapus background putih pada semua thumbnail & gambar aset motor */
     .bike-preview,
     .bike-thumb,
     .bike-card img,
@@ -814,7 +813,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       margin: 0 auto 6px;
     }
 
-    /* Background di balik teks nama motor khusus di menu home */
     .bike-card .bike-name,
     .bike-card [class*="name"],
     .bike-card strong {
@@ -829,7 +827,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       margin: 2px auto 4px;
     }
 
-    /* Khusus di home: motor yang dipilih box-nya merah, teksnya putih */
     .bike-card.active,
     .bike-card.selected,
     .bike-card[aria-pressed="true"],
@@ -857,7 +854,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       color: #ffffff !important;
     }
 
-    /* Header home pakai ./assets/header.jpeg bersih tanpa overlay */
     .brand-header {
       padding: 0 !important;
       background: #0f172a !important;
@@ -972,7 +968,50 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     brandHeader.appendChild(hdrImg);
   }
 
-  // Modal Health habis ringkas + tombol merah besar + sisa nyawa di sebelahnya
+  // Musik sedih ala Game Over Mario Bros menggunakan Web Audio API
+  let sadMusicPlayedForRun = false;
+  function playSadMarioGameOverMusic() {
+    if (typeof state !== "undefined" && state.muted) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    try {
+      const actx = new AudioCtx();
+      if (actx.state === "suspended") {
+        actx.resume().catch(() => {});
+      }
+      // Melodi turun sedih bergaya retro/Mario Game Over (Hz, durasi detik, jeda detik)
+      const notes = [
+        [392.00, 0.16, 0.00], // G4
+        [369.99, 0.16, 0.18], // F#4
+        [349.23, 0.16, 0.36], // F4
+        [329.63, 0.24, 0.56], // E4
+        [349.23, 0.16, 0.84], // F4
+        [329.63, 0.16, 1.04], // E4
+        [293.66, 0.18, 1.24], // D4
+        [261.63, 0.42, 1.48]  // C4
+      ];
+      const baseTime = actx.currentTime + 0.03;
+
+      notes.forEach(([freq, dur, offset]) => {
+        const osc = actx.createOscillator();
+        const gain = actx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(freq, baseTime + offset);
+
+        gain.gain.setValueAtTime(0.0001, baseTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.08, baseTime + offset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, baseTime + offset + dur);
+
+        osc.connect(gain);
+        gain.connect(actx.destination);
+
+        osc.start(baseTime + offset);
+        osc.stop(baseTime + offset + dur + 0.02);
+      });
+    } catch (_) {}
+  }
+
   const rescueCard = document.querySelector("#rescuePromptModal .modal-card");
   if (rescueCard) {
     const descEl = document.getElementById("rescuePromptDesc");
@@ -1019,11 +1058,91 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       if (remTextEl) remTextEl.textContent = `${remaining}/${MAX_HONDA_CARE_USES}`;
       rescuePromptModal.classList.add("active");
     } else {
+      if (!sadMusicPlayedForRun) {
+        sadMusicPlayedForRun = true;
+        playSadMarioGameOverMusic();
+      }
       finishRunAndOpenScoreModal("Sepeda Motor kamu rusak!");
     }
   };
 
-  // Visual Game Over: aset motor transparan tanpa kotak putih + efek asap
+  if (typeof finishRunAndOpenScoreModal === "function") {
+    const origFinishScore = finishRunAndOpenScoreModal;
+    finishRunAndOpenScoreModal = function (reasonText) {
+      if (!sadMusicPlayedForRun) {
+        sadMusicPlayedForRun = true;
+        playSadMarioGameOverMusic();
+      }
+      return origFinishScore(reasonText);
+    };
+  }
+
+  // Gambar rider menangis di samping motor dengan air mata animasi
+  function drawCryingRider(c, x, groundY, t) {
+    c.save();
+    c.translate(x, groundY);
+
+    // Bayangan di lantai
+    c.fillStyle = "rgba(0, 0, 0, 0.35)";
+    c.beginPath();
+    c.ellipse(0, 0, 14, 4, 0, 0, Math.PI * 2);
+    c.fill();
+
+    // Kaki & celana
+    c.strokeStyle = "#1e293b";
+    c.lineWidth = 5;
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(-4, -18);
+    c.lineTo(-6, -2);
+    c.moveTo(4, -18);
+    c.lineTo(6, -2);
+    c.stroke();
+
+    // Jaket / badan menunduk sedih
+    const sobBob = Math.sin(t * 3.5) * 1.5;
+    c.fillStyle = "#dc2626";
+    c.beginPath();
+    c.roundRect(-9, -36 + sobBob, 18, 20, 6);
+    c.fill();
+
+    // Tangan menutup muka / menangis
+    c.strokeStyle = "#fca5a5";
+    c.lineWidth = 4;
+    c.beginPath();
+    c.moveTo(-6, -32 + sobBob);
+    c.lineTo(-2, -41 + sobBob);
+    c.moveTo(6, -32 + sobBob);
+    c.lineTo(2, -41 + sobBob);
+    c.stroke();
+
+    // Kepala & helm
+    c.fillStyle = "#f8fafc";
+    c.beginPath();
+    c.arc(0, -45 + sobBob, 10, 0, Math.PI * 2);
+    c.fill();
+
+    c.fillStyle = "#ef4444";
+    c.beginPath();
+    c.arc(0, -47 + sobBob, 10, Math.PI, Math.PI * 2);
+    c.fill();
+
+    // Wajah sedih + air mata jatuh
+    c.fillStyle = "#0f172a";
+    c.fillRect(-4, -45 + sobBob, 2, 2);
+    c.fillRect(2, -45 + sobBob, 2, 2);
+
+    const tearOffset = (t * 14) % 12;
+    c.fillStyle = "#38bdf8";
+    c.beginPath();
+    c.arc(-5, -42 + sobBob + tearOffset, 2.3, 0, Math.PI * 2);
+    c.arc(5, -42 + sobBob + ((tearOffset + 5) % 12), 2.3, 0, Math.PI * 2);
+    c.fill();
+
+    c.restore();
+  }
+
+  // Visual Game Over: teks kuning glowing GAME OVER, rasio motor terkunci, asap, dan rider menangis di samping
   drawGameOverScene = function () {
     const c = gameOverCtx;
     const w = gameOverCanvas.width;
@@ -1031,37 +1150,67 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     const bike = getSelectedBike();
     const t = performance.now() * 0.004;
     const sprite = loadedSprites.bikes[bike.id];
+    const groundY = h - 22;
 
     c.clearRect(0, 0, w, h);
 
+    // Lantai pijakan bawah
     c.fillStyle = "#1e293b";
-    c.fillRect(0, h - 22, w, 22);
+    c.fillRect(0, groundY, w, h - groundY);
     c.fillStyle = "#64748b";
-    c.fillRect(0, h - 23, w, 2);
+    c.fillRect(0, groundY - 1, w, 2);
 
+    // Teks kuning glowing GAME OVER di bagian atas
+    const pulseAlpha = 0.82 + 0.18 * Math.sin(t * 2.2);
     c.save();
-    c.translate(w * 0.5, h - 20);
-    c.rotate(-0.08);
+    c.font = "900 22px system-ui, -apple-system, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "top";
+    c.shadowColor = "#facc15";
+    c.shadowBlur = 16;
+    c.fillStyle = `rgba(253, 224, 71, ${pulseAlpha})`;
+    c.fillText("GAME OVER", w * 0.5, 8);
+    c.shadowBlur = 8;
+    c.fillText("GAME OVER", w * 0.5, 8);
+    c.restore();
 
-    if (sprite && sprite.complete && sprite.naturalWidth > 0) {
-      c.drawImage(sprite, -46, -68, 92, 54);
+    // Motor dengan rasio asli terkunci (tidak gepeng)
+    const bikeCenterX = w * 0.42;
+    c.save();
+    c.translate(bikeCenterX, groundY);
+
+    if (sprite && sprite.complete && sprite.naturalWidth > 0 && sprite.naturalHeight > 0) {
+      const ratio = sprite.naturalWidth / sprite.naturalHeight;
+      const maxH = 54;
+      const maxW = 96;
+      let drawH = maxH;
+      let drawW = drawH * ratio;
+      if (drawW > maxW) {
+        drawW = maxW;
+        drawH = drawW / ratio;
+      }
+      c.drawImage(sprite, -drawW * 0.5, -drawH, drawW, drawH);
     } else if (typeof upBike === "function") {
-      upBike(bike, 0, 12, 0.85, 0, -0.08);
+      upBike(bike, 0, 12, 0.85, 0, 0);
     } else {
-      drawRearBike(c, bike, 0, 6, 1.15, false, 0, -0.08);
+      drawRearBike(c, bike, 0, 6, 1.15, false, 0, 0);
     }
     c.restore();
 
+    // Asap mengepul dari motor
     for (let i = 0; i < 8; i++) {
       const phase = (t + i * 0.28) % 1.8;
-      const sx = w * 0.5 + (i % 2 === 0 ? -18 : 18) + Math.sin(t * 2.2 + i) * 10;
-      const sy = h - 52 - phase * 26;
-      const sr = 7 + phase * 8;
+      const sx = bikeCenterX + (i % 2 === 0 ? -14 : 14) + Math.sin(t * 2.2 + i) * 8;
+      const sy = groundY - 36 - phase * 22;
+      const sr = 6 + phase * 7;
       c.fillStyle = `rgba(226, 232, 240, ${Math.max(0, 0.65 - phase * 0.35)})`;
       c.beginPath();
       c.arc(sx, sy, sr, 0, Math.PI * 2);
       c.fill();
     }
+
+    // Rider menangis di samping motor
+    drawCryingRider(c, bikeCenterX + 66, groundY, t);
   };
 
   // Level naik setiap 1.000 Km: Level 1 (0-999 Km), Level 2 (1000-1999 Km), dst.
@@ -1072,10 +1221,8 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   function getSpeedLevelFactor(dist) {
     const lvl = getDistanceLevel(dist);
     if (lvl === 1) {
-      // Level 1 (0 - 999 Km): pelan dan nyaman
       return 0.66 + (Math.max(0, dist) / 1000) * 0.08;
     }
-    // Naik bertahap setiap kelipatan 1.000 Km
     return Math.min(1.38, 0.76 + (lvl - 1) * 0.12);
   }
 
@@ -1094,7 +1241,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       });
 
     if (lvl === 1) {
-      // Level 1 (0 - 999 Km): semua jenis obstacle sudah ada (lubang, mobil, truk, jalan putus, dll.)
       if (r > 0.90) {
         const g = ++UP.gid;
         [-1, 0, 1].forEach((l) =>
@@ -1107,7 +1253,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       else if (r > 0.16) add("pothole", "cone");
       else add("pothole");
     } else {
-      // Level 2+ (per 1.000 Km): variasi lebih menantang
       if (r > 0.86) {
         const g = ++UP.gid;
         [-1, 0, 1].forEach((l) =>
@@ -1122,7 +1267,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
       else add("pothole");
     }
 
-    // Jeda antar rintangan: Level 1 lebih renggang (~1.25 - 1.55 dtk), lalu makin rapat per 1.000 Km
     const baseGap = Math.max(0.62, 1.32 - (lvl - 1) * 0.14);
     state.spawnObstacleTimer = baseGap + Math.random() * 0.3;
   };
@@ -1207,6 +1351,9 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   let lastNotifiedLevel = 1;
   const origUpdateGame = updateGame;
   updateGame = function (dt) {
+    if (state.mode === "playing" && sadMusicPlayedForRun) {
+      sadMusicPlayedForRun = false;
+    }
     origUpdateGame(dt);
     if (state.mode !== "playing") {
       if (state.distance < 10) lastNotifiedLevel = 1;
