@@ -789,7 +789,7 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   else _bikeOld(c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt);
 };
 /* =====================================================================
-   UPGRADE SWIPE HONDA-MU TAHAP 3 (REVISI TAMPILAN & KONTRAST)
+   UPGRADE SWIPE HONDA-MU TAHAP 3 (FIX OBSTACLE & LEVEL PER 1.000 KM)
    ===================================================================== */
 (function () {
   const styleV3 = document.createElement("style");
@@ -927,7 +927,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
   `;
   document.head.appendChild(styleV3);
 
-  // Sinkronkan class/atribut kartu terpilih saat klik di menu home
   function syncSelectedBikeCardUI() {
     const cards = document.querySelectorAll(".bike-card");
     if (!cards.length) return;
@@ -945,7 +944,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
         card.classList.contains("active") ||
         card.classList.contains("selected") ||
         (selectedId && cardBikeId === selectedId);
-      card.classList.toggle("is-selected-bike", Boolean(isActive));
       if (isActive) {
         card.style.background = "linear-gradient(145deg, #ef4444, #b91c1c)";
         card.style.borderColor = "#fecaca";
@@ -1007,7 +1005,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     }
   }
 
-  const origProceedAfterSmoke = proceedAfterSmokeFailure;
   proceedAfterSmokeFailure = function () {
     const remaining = MAX_HONDA_CARE_USES - state.rescueUsedCount;
     if (remaining > 0) {
@@ -1067,19 +1064,25 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     }
   };
 
-  // Level kecepatan & kepadatan obstacle 0-2000 Km vs >=2001 Km + bintang nyawa langka
+  // Level naik setiap 1.000 Km: Level 1 (0-999 Km), Level 2 (1000-1999 Km), dst.
+  function getDistanceLevel(dist) {
+    return Math.floor(Math.max(0, dist) / 1000) + 1;
+  }
+
   function getSpeedLevelFactor(dist) {
-    if (dist <= 2000) {
-      return 0.72 + (Math.max(0, dist) / 2000) * 0.14;
+    const lvl = getDistanceLevel(dist);
+    if (lvl === 1) {
+      // Level 1 (0 - 999 Km): pelan dan nyaman
+      return 0.66 + (Math.max(0, dist) / 1000) * 0.08;
     }
-    const extra = Math.min(1, (dist - 2000) / 4000);
-    return 0.96 + extra * 0.24;
+    // Naik bertahap setiap kelipatan 1.000 Km
+    return Math.min(1.38, 0.76 + (lvl - 1) * 0.12);
   }
 
   spawnObstacle = function () {
     const lane = [-1, 0, 1][Math.floor(Math.random() * 3)];
     const r = Math.random();
-    const dist = state.distance;
+    const lvl = getDistanceLevel(state.distance);
     const add = (kind, sub, cv) =>
       state.obstacles.push({
         t: 0.02,
@@ -1090,31 +1093,38 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
         v: Math.floor(Math.random() * 3)
       });
 
-    if (dist <= 2000) {
-      if (r > 0.93) {
+    if (lvl === 1) {
+      // Level 1 (0 - 999 Km): semua jenis obstacle sudah ada (lubang, mobil, truk, jalan putus, dll.)
+      if (r > 0.90) {
         const g = ++UP.gid;
         [-1, 0, 1].forEach((l) =>
           state.obstacles.push({ t: 0.02, lane: l, kind: "gap", colorVariant: "red", grp: g })
         );
       } else if (r > 0.78) add("ramp");
-      else if (r > 0.62) add("pothole", "cone");
+      else if (r > 0.62) add("truck", null, Math.random() < 0.5 ? "yellow" : "red");
       else if (r > 0.44) add("car", null, Math.random() < 0.5 ? "red" : "yellow");
-      else if (r > 0.28) add("truck", null, "yellow");
+      else if (r > 0.30) add("car", "angkot");
+      else if (r > 0.16) add("pothole", "cone");
       else add("pothole");
     } else {
-      if (r > 0.87) {
+      // Level 2+ (per 1.000 Km): variasi lebih menantang
+      if (r > 0.86) {
         const g = ++UP.gid;
         [-1, 0, 1].forEach((l) =>
           state.obstacles.push({ t: 0.02, lane: l, kind: "gap", colorVariant: "red", grp: g })
         );
-      } else if (r > 0.75) add("ramp");
-      else if (r > 0.58) add("truck", null, Math.random() < 0.5 ? "yellow" : "red");
-      else if (r > 0.45) add("car", "angkot");
-      else if (r > 0.34) add("truck", "barrier");
-      else if (r > 0.20) add("pothole", "cone");
-      else if (r > 0.09) add("car", null, Math.random() < 0.5 ? "red" : "yellow");
+      } else if (r > 0.74) add("ramp");
+      else if (r > 0.56) add("truck", null, Math.random() < 0.5 ? "yellow" : "red");
+      else if (r > 0.43) add("car", "angkot");
+      else if (r > 0.32) add("truck", "barrier");
+      else if (r > 0.19) add("pothole", "cone");
+      else if (r > 0.08) add("car", null, Math.random() < 0.5 ? "red" : "yellow");
       else add("pothole");
     }
+
+    // Jeda antar rintangan: Level 1 lebih renggang (~1.25 - 1.55 dtk), lalu makin rapat per 1.000 Km
+    const baseGap = Math.max(0.62, 1.32 - (lvl - 1) * 0.14);
+    state.spawnObstacleTimer = baseGap + Math.random() * 0.3;
   };
 
   spawnItem = function () {
@@ -1194,10 +1204,22 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
     origApplyItem(kind);
   };
 
+  let lastNotifiedLevel = 1;
   const origUpdateGame = updateGame;
   updateGame = function (dt) {
     origUpdateGame(dt);
-    if (state.mode !== "playing") return;
+    if (state.mode !== "playing") {
+      if (state.distance < 10) lastNotifiedLevel = 1;
+      return;
+    }
+
+    const currentLevel = getDistanceLevel(state.distance);
+    if (currentLevel > lastNotifiedLevel) {
+      lastNotifiedLevel = currentLevel;
+      if (typeof addPopupText === "function") {
+        addPopupText(`🚀 LEVEL ${currentLevel} (${(currentLevel - 1) * 1000} Km+)`, "#38bdf8", state.laneVisual);
+      }
+    }
 
     const bike = getSelectedBike();
     const accelMult = state.powerups.accel > 0 ? 2.0 : 1.0;
@@ -1219,10 +1241,6 @@ drawRearBike = function (c, bike, cx, cy, scale, isPlayer, flyLift, brokenTilt) 
         dt *
         0.09 *
         (state.powerups.accel > 0 ? 2.0 : state.powerups.nitro > 0 ? 1.5 : 1.0);
-    }
-
-    if (state.distance <= 2000 && state.spawnObstacleTimer < 0.95) {
-      state.spawnObstacleTimer = Math.max(state.spawnObstacleTimer, 1.15);
     }
   };
 })();
